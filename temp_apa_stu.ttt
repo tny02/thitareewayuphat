@@ -1,0 +1,19 @@
+\begin{table*}[hbt]
+\ifnextchar[{\eatarg}{}
+
+
+{\caption{{Title}{\label{tbl-atable}}}}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Col1 & Col2 & Col3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & B & C \\
+E & F & G \\
+A & G & G \\
+\end{longtable}
+
+\end{table*}

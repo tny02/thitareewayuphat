@@ -1,0 +1,16 @@
+\begin{figure*}[hbt]
+\ifnextchar[{\eatarg}{}
+
+
+\caption{\label{fig-logo}The logo of the Fresenius Unversity of Applied
+Science}
+
+\centering{
+
+\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{logo.png}
+
+\emph{Note: Here you can write a note. }
+
+}
+
+\end{figure*}
