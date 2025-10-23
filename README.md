@@ -1,4 +1,4 @@
-This is a template. Use it!
+This is a template. 
 
 Please copy all files of that repository to your working directory. Here is how you can achieve that:
 
