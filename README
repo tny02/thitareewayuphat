@@ -23,7 +23,7 @@ If you have Git installed on your system ([here](https://git-scm.com/downloads) 
 - Navigate to the directory where you want to download the repository using the cd command (e.g. `cd ~/Documents`).
 - Execute the following command to clone the repository:
 
-  ```{bash}
+```{bash}
 git clone https://github.com/hubchev/temp_apa_stu.git
 ```
 
@@ -31,6 +31,6 @@ git clone https://github.com/hubchev/temp_apa_stu.git
 
 Use the terminal (In RStudio, the terminal is located in a tab next to the console.) to navigate to the directory where you want to copy the template (e.g. cd path/to/my/folder). Make sure the directory is empty and execute this command:
 
-  ```{bash}
+```{bash}
 quarto use template hubchev/temp_apa_stu
 ```
