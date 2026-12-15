@@ -1,0 +1,477 @@
+---
+title: "Visualizing Multiple Variables With R"
+subtitle: "Colour, Size and Small Multiples in ggplot2"
+shorttitle: "Visualizing Multiple Variables"
+
+author:
+  - name: "Thitaree Wayuphat (Matr. Nr. 401490841)"
+    corresponding: true
+    email: "wayuphat.thitaree@stud.hs-fresenius.de"
+    affiliations:
+      - name: "Hochschule Fresenius – University of Applied Sciences"
+        city: "Cologne"
+        country: "Germany"
+
+course: "Data Analysis for Decision-Making (WS 2026)"
+professor: "Prof. Dr. Stephan Huber"
+duedate: "December 16, 2026"
+date: 2026-12-15
+date-format: "MMMM D, YYYY"
+
+abstract: |
+  This handout introduces how to visualize multiple variables simultaneously in R using the ggplot2 package. Using the built-in mpg fuel economy dataset, it demonstrates four practical techniques (colored scatter plots, faceted small multiples, grouped boxplots and correlation heatmaps) to uncover patterns across numerical and categorical variables and to support clear, data-driven decisions. The handout concludes with practical design guidelines and a short R exercise.
+
+keywords: [R programming, Data visualization, Multivariate analysis, ggplot2, Decision-making]
+
+bibliography: literatur.bib
+link-citations: true
+
+number-sections: false
+
+tbl-cap-location: top
+fig-cap-location: top
+
+format:
+  html:
+    theme: cosmo
+    csl: _extensions/wjschne/apaquarto/apa.csl
+
+    include-in-header:
+      text: |
+        <style>
+
+        /* Academic color palette */
+
+        :root {
+          --ink: #26333b;
+          --accent: #285d6b;
+          --line: #dce5e7;
+        }
+
+        /* General typography */
+
+        body {
+          color: var(--ink);
+          font-family: system-ui, -apple-system,
+                       "Segoe UI", Arial, sans-serif;
+          line-height: 1.65;
+        }
+
+        /* Title block */
+
+        #title-block-header .title {
+          color: var(--ink);
+          font-weight: 650;
+          letter-spacing: -.025em;
+          line-height: 1.2;
+        }
+
+        #title-block-header .subtitle {
+          color: #53636b;
+          font-size: 1.2rem;
+        }
+
+        #title-block-header .quarto-title-meta {
+          padding-top: .8rem;
+          border-top: 1px solid var(--line);
+          margin-top: 1.25rem;
+        }
+
+        .quarto-title-meta-heading {
+          color: #52616a;
+          letter-spacing: .045em;
+          font-weight: 650;
+        }
+
+        /* Headings and paragraphs */
+
+        main h1, main h2, main h3 {
+          color: var(--ink);
+          font-weight: 620;
+          line-height: 1.25;
+        }
+
+        main h1 {
+          margin-top: 2rem;
+        }
+
+        main h2 {
+          margin-top: 1.4rem;
+        }
+
+        main p {
+          margin-bottom: .85rem;
+        }
+
+        a {
+          color: var(--accent);
+        }
+
+        /* Table of contents */
+
+        #TOC a,
+        #TOC .nav-link,
+        #TOC .nav-link.active,
+        #TOC .nav-link:hover {
+          color: var(--ink) !important;
+        }
+
+        #TOC .nav-link.active {
+          border-left-color: var(--accent) !important;
+          font-weight: 600;
+        }
+
+        /* Inline R package and function names */
+
+        main :not(pre) > code:not(.sourceCode) {
+          color: inherit;
+          background: transparent;
+          padding: 0;
+          font-size: .94em;
+        }
+
+        main h1 code,
+        main h2 code,
+        main h3 code,
+        #TOC code {
+          color: inherit !important;
+          background: transparent !important;
+        }
+
+        /* R source code */
+
+        pre.sourceCode {
+          border: 1px solid var(--line);
+          border-radius: 4px;
+          padding: .8rem;
+        }
+
+        /* Academic tables */
+
+        .table {
+          font-size: .94rem;
+        }
+
+        .table thead {
+          border-top: 1.5px solid var(--ink);
+          border-bottom: 1.5px solid var(--ink);
+        }
+
+        .table tbody {
+          border-bottom: 1.5px solid var(--ink);
+        }
+
+        .table > :not(caption) > * > * {
+          border-left: none;
+          border-right: none;
+        }
+
+        .table caption,
+        .figure-caption,
+        .quarto-float-caption {
+          color: var(--ink);
+          text-align: left;
+        }
+
+        /* Affidavit */
+
+        .callout.callout-style-default.callout-tip {
+          border-left-color: #3a9465;
+        }
+
+        .callout-tip .callout-header {
+          background: #e4f2e9 !important;
+          color: #245c40;
+        }
+
+        .callout-tip .callout-body {
+          font-size: .95rem;
+          overflow-wrap: anywhere;
+        }
+
+        /* References */
+
+        #refs {
+          font-size: .94rem;
+        }
+
+        </style>
+
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    toc-location: right
+    toc-title: "Table of Contents"
+    code-fold: false
+    code-copy: true
+    code-overflow: wrap
+    fig-width: 7
+    fig-height: 4.5
+
+    language:
+      title-block-published: "Last updated"
+
+  apaquarto-pdf:
+    documentmode: stu
+    papersize: a4
+    toc: false
+    keep-introduction-heading: true
+    fig-width: 5.8
+    fig-height: 2.6
+    mainfont: "Times New Roman"
+
+    header-includes:
+      - \usepackage{etoolbox}
+      - \usepackage{setspace}
+      - \usepackage{fvextra}
+      - \usepackage{xurl}
+      - \fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+      - \AtBeginEnvironment{Highlighting}{\singlespacing}
+
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(ggplot2)
+library(plotly)
+
+# Built-in dataset: no external data needed.
+# Interactive hover text for the plotly version of Figure 1
+
+mpg$tooltip <- with(
+  mpg,
+  paste0(
+    manufacturer, " ", model,
+    "<br>Engine: ", displ, " L",
+    "<br>Highway: ", hwy, " mpg",
+    "<br>Drive: ", drv,
+    "<br>Cylinders: ", cyl
+  )
+)
+```
+
+::: {.content-visible when-format="html"}
+
+Data Analysis for Decision-Making (WS 2026) · Prof. Dr. Stephan Huber · Due: December 16, 2026
+
+:::
+
+# 1 What Is Multivariate Data Visualization? {#introduction}
+
+## 1.1 Why Look at Several Variables at Once {#why-multivariate}
+
+In data analysis, we rarely look at one variable alone. Often, we want to see how two main numbers relate to each other while also checking whether that relationship changes across groups or categories [@Huber2025; @Wickham2016]. Because a screen or page only has two flat dimensions (`x` and `y`), `ggplot2` lets us map extra variables to visual properties such as **color**, **size** and **separate panels** [@Healy2018].
+
+This handout addresses the question: How can analysts show three or more variables in one readable graphic, and what does each technique reveal for decision-making?
+
+## 1.2 Matching Variable Types to Visual Channels {#visual-channels}
+
+Choosing the right visual channel makes a chart easy to read. @tbl-channels summarizes the rules used throughout this handout.
+
+| Channel | `ggplot2` argument | Best for | Practical limit |
+|:---|:---|:---|:---|
+| Position | `x`, `y` | Primary numerical variables | Two per panel |
+| Color | `color`, `fill` | Categorical groups | 6 categories or fewer |
+| Size | `size` | Numerical magnitude | One variable, avoid overlap |
+| Panels | `facet_wrap()` | Splitting a busy chart by group | Same axis scale in all panels |
+
+: Mapping Variable Types to Visual Channels {#tbl-channels}
+
+Human eyes judge position most accurately, so the most important numerical variables belong on the axes. Faceting splits one crowded chart into side-by-side panels with identical scales, which keeps comparisons fair [@Healy2018].
+
+# 2 Example Dataset: `mpg` {#dataset}
+
+To keep every example simple and reproducible, we use the `mpg` dataset built directly into `ggplot2`. It contains fuel economy data for 234 car models:
+
+- `displ`: Engine size in liters (numerical)
+- `hwy`: Highway fuel efficiency in miles per gallon (numerical)
+- `cyl`: Number of cylinders (numerical)
+- `class`: Type of car, such as `compact`, `suv` or `pickup` (categorical)
+- `drv`: Drive train: front-wheel (`f`), rear-wheel (`r`) or four-wheel (`4`) (categorical)
+
+```{r}
+#| label: load-data
+
+head(mpg[, c("displ", "hwy", "cyl", "class", "drv")], 4)
+```
+
+# 3 Four Core Multivariate Plots in R {#core-plots}
+
+## 3.1 Colored Scatter Plot with Size (4 Variables) {#scatter}
+
+A multidimensional scatter plot is ideal when you want to inspect the relationship between two continuous variables while simultaneously checking how subgroups and a fourth numerical metric behave [@GeeksforGeeks2025]. Here, we plot engine size (`x`) against highway mileage (`y`), distinguish drive trains by `color`, and scale point `size` by cylinder count. The code uses `knitr::is_html_output()` to produce an interactive plotly widget in HTML and a static ggplot2 figure in PDF from the same code.
+
+```{r}
+#| label: fig-scatter
+#| fig-cap: "Engine Size, Highway Mileage, Drive Train and Cylinders"
+#| out-width: "100%"
+#| tidy: false
+
+p <- ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
+  geom_point(aes(size = cyl, text = tooltip), alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8) +
+  labs(x = "Engine Size (Liters)", y = "Highway MPG",
+       color = "Drive Train", size = "Cylinders") +
+  theme_minimal()
+
+if (knitr::is_html_output()) {
+  ggplotly(p, tooltip = "text")
+} else {
+  p
+}
+```
+
+::: {.content-visible when-format="html"}
+
+**Try it:** Hover over a point for the car model and its values. Click a drive train in the legend to hide it, or double-click to isolate it. Drag to zoom and double-click the plot area to reset. The PDF version shows the same chart without these controls.
+
+:::
+
+*Takeaway:* Overall, larger engines with more cylinders (larger circles) consume more fuel, resulting in lower highway MPG. However, adding trend lines reveals clear group differences: front-wheel drive vehicles (`f`, green) achieve the highest fuel efficiency for smaller engines, whereas rear-wheel drive vehicles (`r`, blue) maintain a flatter slope, losing less efficiency as engine size increases. For a buyer or fleet manager, this shows that front-wheel drive is best for compact, fuel-saving needs, while rear-wheel drive offers more stable efficiency among high-displacement engines.
+
+## 3.2 Faceted Scatter Plot (Small Multiples) {#facets}
+
+When too many categories are plotted in a single panel, overlapping points make subgroup patterns hard to distinguish. Using `facet_wrap(~ class)` solves this by splitting the data into a grid of small multiples, one panel per vehicle class, while locking all panels to identical x- and y-axis scales for fair visual comparison [@Healy2018]:
+
+```{r}
+#| label: fig-facet
+#| fig-cap: "Engine Size vs. Highway Mileage Across Vehicle Classes"
+#| fig-height: 3.2
+
+ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
+  geom_point(alpha = 0.75) +
+  facet_wrap(~ class, nrow = 2) +
+  labs(x = "Engine Size (Liters)", y = "Highway MPG", color = "Drive") +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+*Takeaway:* Faceting immediately reveals structural differences across segments that would otherwise be hidden in a single plot. Compact, midsize and subcompact cars cluster in the upper-left region (smaller engines, 25–44 MPG) and rely primarily on front-wheel drive (`f`), whereas pickups and SUVs sit in the lower-right region (larger engines, 12–25 MPG) dominated by four-wheel drive (`4`). Meanwhile, 2-seaters stand out as high-displacement sports cars using rear-wheel drive (`r`) that still maintain moderate highway efficiency around 23–26 MPG.
+
+## 3.3 Grouped Boxplots (2 Categories + 1 Number) {#boxplots}
+
+When comparing a numerical outcome across two categorical variables simultaneously, grouped boxplots are more informative than bar charts because they display the full distribution (the median as center line, the interquartile range as box height, and outliers as individual dots) rather than hiding variation behind simple averages [@Wickham2016]:
+
+```{r}
+#| label: fig-boxplot
+#| fig-cap: "Highway Mileage Distribution by Vehicle Class and Drive Train"
+#| fig-height: 3
+
+ggplot(mpg, aes(x = class, y = hwy, fill = drv)) +
+  geom_boxplot(alpha = 0.85) +
+  labs(x = "Vehicle Class", y = "Highway MPG", fill = "Drive") +
+  theme_minimal()
+```
+
+*Takeaway:* Within the same vehicle class (such as compact, midsize or subcompact), front-wheel drive (`f`, green) consistently delivers a higher median highway MPG than four-wheel drive (`4`, red) or rear-wheel drive (`r`, blue). Moreover, front-wheel drive compact and subcompact models exhibit wider upward spreads and high-efficiency outliers exceeding 40 MPG, whereas pickups and SUVs cluster tightly around low medians (17–18 MPG) with minimal variation, confirming that vehicle class and drivetrain together strongly constrain fuel economy.
+
+## 3.4 Correlation Heatmap (Multiple Numbers) {#heatmap}
+
+When screening multiple numerical variables simultaneously, a correlation heatmap summarizes all pairwise Pearson correlation coefficients (ranging from $-1$ to $+1$) in a single color-coded matrix [@GeeksforGeeks2025]. A diverging color palette, where deep red indicates strong positive correlation, white no linear relationship and deep blue strong negative correlation, lets analysts detect key drivers and redundant variables at a glance:
+
+```{r}
+#| label: fig-heatmap
+#| fig-cap: "Correlation Heatmap of Numerical Variables in mpg"
+#| fig-height: 3
+
+num_vars <- mpg[, c("displ", "cyl", "cty", "hwy")]
+corr_df <- as.data.frame(as.table(cor(num_vars)))
+
+ggplot(corr_df, aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = round(Freq, 2)), size = 3.5) +
+  scale_fill_gradient2(low = "#2b8cbe", mid = "white",
+                       high = "#e34a33", midpoint = 0) +
+  labs(x = "", y = "", fill = "Correlation") +
+  theme_minimal()
+```
+
+*Takeaway:* The heatmap reveals two distinct clusters of strong linear relationships. First, city (`cty`) and highway (`hwy`) fuel efficiency move almost identically ($r = 0.96$), just as engine displacement (`displ`) and cylinder count (`cyl`) are tightly coupled ($r = 0.93$). Second, both engine metrics show strong negative correlations with fuel economy ($r = -0.76$ to $-0.81$), confirming that larger, multi-cylinder engines systematically penalize mileage. For decision-makers and analysts, this signals high redundancy (multicollinearity) between `displ` and `cyl`, meaning either metric alone captures most of the engine-size effect in downstream regression models.
+
+# 4 Practical Tips and Limitations {#tips}
+
+- **Fix overlapping points:** Use `alpha` (transparency) or `geom_jitter()` when points sit on top of each other [@Wickham2016].
+- **Keep it simple:** Avoid mapping more than four variables in a single panel; use `facet_wrap()` when a plot looks crowded.
+- **Mind the data:** The `mpg` dataset is small and covers only two model years (1999 and 2008). Patterns shown here describe these 234 models and do not prove causal effects.
+- **Interactivity is optional:** Hover and zoom help exploration in HTML, but the PDF version must remain readable on its own.
+
+# 5 Conclusion {#conclusion}
+
+Position, color, size and panels each carry one piece of information, and combining them lets a single graphic answer several questions at once. ggplot2 provides the visual structure, plotly adds optional interactivity, and Quarto publishes HTML and PDF from one source. Used with care (few variables per panel, clear colors, honest scales), these techniques make exploration faster and communication clearer.
+
+# 6 Class Assignment {#class-assignment}
+
+Using the `mpg` dataset in R, build a multivariate plot step by step:
+
+1. Create a scatter plot with `displ` on the x-axis and `cty` (city mileage) on the y-axis.
+
+2. Color the points by `drv` (drive train) and add `alpha = 0.7`.
+
+3. Split the plot into separate panels by `year` using `facet_wrap(~ year)`.
+
+4. Compare 1999 and 2008: Which drive train is the most fuel-efficient in both years?
+
+```{r}
+#| label: fig-exercise
+#| fig-cap: "Exercise Output: City Mileage by Engine Size, Drive Train and Model Year"
+#| fig-height: 2.6
+
+ggplot(mpg, aes(x = displ, y = cty, color = drv)) +
+  geom_point(alpha = 0.7) +
+  facet_wrap(~ year) +
+  labs(x = "Engine Size (Liters)", y = "City MPG", color = "Drive") +
+  theme_minimal()
+```
+
+*Interpretation:* Comparing 1999 and 2008 shows that engine sizes expanded slightly in 2008, while front-wheel drive (`f`) remained the most fuel-efficient option in both years.
+
+```{=latex}
+\clearpage
+\begingroup
+\singlespacing
+```
+
+::: {.callout-tip #affidavit icon=false}
+
+## Affidavit
+
+I hereby affirm that this submitted paper was authored unaided and solely by me. Additionally, no other sources than those in the reference list were used. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper either in parts or in its entirety, be it in the same or similar form, has not been submitted to any other examination board and has not been published.
+
+I acknowledge that the university may use plagiarism detection software to check my thesis or written work. I agree to cooperate with any investigation of suspected plagiarism and to provide any additional information or evidence requested by the university.
+
+**Checklist:**
+
+- [x] My handout contains 3–5 pages of text (The front page, the affidavit, and the reference list do not count).
+- [x] My submission contains the Quarto file of the handout.
+- [ ] My submission contains the Quarto file of the presentation.
+- [x] My submission contains the HTML file of the handout.
+- [ ] My submission contains the HTML file of the presentation.
+- [x] My submission contains the PDF file of the handout.
+- [ ] My submission contains the PDF file of the presentation.
+- [x] The title page of my presentation and handout contain personal details (name, email, matriculation number).
+- [x] My handout contains a bibliography, created using BibTeX with an APA citation style.
+- [x] Either the handout or the presentation contains R code that verifies my expertise in coding.
+- [x] The Affidavit is filled out correctly.
+- [ ] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
+- [ ] I submitted a pull request to the repository <https://github.com/hubchev/make_a_pull_request>, where I added my GitHub username and the repository related to this submission to the file `dadm_ws26.md`.
+
+Thitaree Wayuphat, December 16, 2026, Cologne
+
+:::
+
+```{=latex}
+\endgroup
+\clearpage
+```
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+

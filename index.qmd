@@ -4,7 +4,7 @@ subtitle: "Colour, Size and Small Multiples in ggplot2"
 shorttitle: "Visualizing Multiple Variables"
 
 author:
-  - name: "Thitaree Wayuphat (Matr. Nr. 401490841)"
+  - name: "Thitaree Wayuphat (Matr. Nr. 401490841, wayuphat.thitaree@stud.hs-fresenius.de)"
     corresponding: true
     email: "wayuphat.thitaree@stud.hs-fresenius.de"
     affiliations:
@@ -32,7 +32,7 @@ tbl-cap-location: top
 fig-cap-location: top
 
 format:
-  html:
+  apaquarto-html:
     theme: cosmo
     csl: _extensions/wjschne/apaquarto/apa.csl
 

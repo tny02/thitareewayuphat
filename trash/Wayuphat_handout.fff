@@ -1,0 +1,58 @@
+\begin{figure*}[hbt]
+\ifnextchar[{\eatarg}{}
+
+
+\caption{\label{fig-scatter}Advertising Expenditure, Sales, Customer
+Segment, and Clicks}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Wayuphat_handout_files/figure-pdf/fig-scatter-1.pdf}}
+
+\end{figure*}
+\efloatseparator
+ 
+\begin{figure*}[hbt]
+\ifnextchar[{\eatarg}{}
+
+
+\caption{\label{fig-facet}Advertising Expenditure vs.~Sales Across Years
+and Segments}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Wayuphat_handout_files/figure-pdf/fig-facet-1.pdf}}
+
+\end{figure*}
+\efloatseparator
+ 
+\begin{figure*}[hbt]
+\ifnextchar[{\eatarg}{}
+
+
+\caption{\label{fig-boxplot}Sales Distribution by Customer Segment and
+Marketing Channel}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Wayuphat_handout_files/figure-pdf/fig-boxplot-1.pdf}}
+
+\end{figure*}
+\efloatseparator
+ 
+\begin{figure*}[hbt]
+\ifnextchar[{\eatarg}{}
+
+
+\caption{\label{fig-heatmap}Correlation Heatmap of Key Marketing
+Metrics}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Wayuphat_handout_files/figure-pdf/fig-heatmap-1.pdf}}
+
+\end{figure*}
+\efloatseparator
+ 
+\begin{figure*}[hbt]
+\ifnextchar[{\eatarg}{}
+
+
+\caption{\label{fig-exercise-output}Exercise Output: Channel Performance
+Across Customer Segments}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Wayuphat_handout_files/figure-pdf/fig-exercise-output-1.pdf}}
+
+\end{figure*}

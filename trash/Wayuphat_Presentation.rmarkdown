@@ -1,0 +1,256 @@
+---
+title: "Visualizing Multiple Variables With R"
+subtitle: "Data Analysis for Decision-Making"
+author: "Thitaree Wayuphat"
+institute: "Student ID: 401490841<br>wayuphat.thitaree@stud.hs-fresenius.de"
+date: "16.12.2026"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    embed-resources: true
+    width: 1280
+    height: 720
+    center: false
+    margin: 0.05
+    include-in-header:
+      - text: |
+          <style>
+          .reveal { font-family: "Times New Roman", Times, serif; color: #4d4d4d; font-size: 34px; }
+          .reveal section { text-align: left; }
+          .reveal #title-slide, .reveal #title-slide h1 { text-align: center; }
+          .reveal h1, .reveal h2 { color: #4d4d4d; font-weight: 700; font-family: inherit; text-transform: none; }
+          .reveal .slides section h2 { border-bottom: 5px solid #3b7fb5; padding-bottom: 0.25em; margin-bottom: 0.6em; }
+          .reveal a { color: #3b7fb5; }
+          .reveal pre { width: 100%; box-shadow: none; }
+          .reveal pre code { font-size: 0.55em; line-height: 1.3; max-height: none; overflow: visible; }
+          .reveal .bigcode pre code { font-size: 0.85em; }
+          .reveal .slide-number { color: #888; font-size: 16px; }
+          .reveal .lead { font-size: 0.95em; margin: 0.2em 0; }
+          .reveal .small { font-size: 0.8em; }
+          </style>
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## What is Multivariate Visualization?
+
+```{r}
+#| include: false
+library(ggplot2)
+theme_set(theme_minimal(base_size = 14))
+```
+
+Showing **more than two variables** in one chart.
+
+- **Compares groups** – does a pattern change across categories?
+- **Uses visual channels** – color, size, panels
+- **Spots patterns** – see relationships without reading a spreadsheet
+
+## Main Visual Channels in ggplot2
+
+1. **Position (x, y)** – the main numerical variables
+2. **Color** – categories (6 or fewer)
+3. **Size** – a numerical magnitude
+4. **Facets** – split a crowded chart into panels
+
+## Example Data: mpg {.bigcode}
+
+Built into `ggplot2`: fuel economy of 234 car models.
+
+```{r}
+head(mpg[, c("displ", "hwy", "cyl", "class", "drv")], 4)
+```
+
+`displ` engine size | `hwy` highway MPG | `cyl` cylinders | `class` car type | `drv` drive train
+
+## Scatter Plot with Color and Size
+
+Show 4 variables in one chart.<br>
+Use it to compare two numbers across groups.
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| ref.label: p1
+#| eval: false
+```
+:::
+::: {.column width="48%"}
+```{r}
+#| label: p1
+#| echo: false
+#| fig-width: 5.2
+#| fig-height: 4.4
+ggplot(mpg, aes(displ, hwy)) +
+  geom_point(
+    aes(color = drv, size = cyl),
+    alpha = 0.7) +
+  geom_smooth(
+    aes(color = drv),
+    method = "lm", se = FALSE) +
+  scale_size_continuous(
+    range = c(1, 6), breaks = 4:8) +
+  labs(x = "Engine Size (Liters)",
+       y = "Highway MPG",
+       color = "Drive Train",
+       size = "Cylinders")
+```
+:::
+::::
+
+## Faceted Plot (Small Multiples)
+
+One panel per group, same axes.<br>
+Use it when one panel is too crowded.
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| ref.label: p2
+#| eval: false
+```
+:::
+::: {.column width="48%"}
+```{r}
+#| label: p2
+#| echo: false
+#| fig-width: 5.8
+#| fig-height: 4.6
+ggplot(mpg, aes(displ, hwy, color = drv)) +
+  geom_point(alpha = 0.8) +
+  facet_wrap(~ class, nrow = 2) +
+  labs(x = "Engine Size (Liters)",
+       y = "Highway MPG",
+       color = "Drive") +
+  theme_bw(base_size = 11) +
+  theme(legend.position = "bottom")
+```
+:::
+::::
+
+## Grouped Boxplot
+
+2 categories + 1 number.<br>
+Use it to compare whole distributions, not only averages.
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| ref.label: p3
+#| eval: false
+```
+:::
+::: {.column width="48%"}
+```{r}
+#| label: p3
+#| echo: false
+#| fig-width: 6.0
+#| fig-height: 4.4
+ggplot(mpg, aes(class, hwy, fill = drv)) +
+  geom_boxplot() +
+  labs(x = "Vehicle Class",
+       y = "Highway MPG",
+       fill = "Drive")
+```
+:::
+::::
+
+## Correlation Heatmap
+
+Many numbers at once, from -1 to +1.<br>
+Use it to find strong links and redundant variables.
+
+:::: {.columns}
+::: {.column width="52%"}
+```{r}
+#| ref.label: p4
+#| eval: false
+```
+:::
+::: {.column width="48%"}
+```{r}
+#| label: p4
+#| echo: false
+#| fig-width: 5.2
+#| fig-height: 4.4
+vars <- c("displ", "cyl", "cty", "hwy")
+r <- round(cor(mpg[, vars]), 2)
+cor_df <- as.data.frame(as.table(r))
+names(cor_df) <- c("Var1", "Var2", "r")
+
+ggplot(cor_df, aes(Var1, Var2, fill = r)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = r), size = 5) +
+  scale_fill_gradient2(
+    low = "#4393C3", mid = "white",
+    high = "#D6604D", midpoint = 0,
+    limits = c(-1, 1),
+    name = "Correlation") +
+  labs(x = NULL, y = NULL)
+```
+:::
+::::
+
+## Summary
+
+- **scatter plot** : 4 variables in one chart
+- **facets** : one panel per group
+- **boxplot** : compare distributions
+- **heatmap** : screen many correlations at once
+- **tip** : use `alpha` for overlapping points, max. 4 variables per panel
+
+## Exercise – Multivariate Plot in R
+
+Using `mpg`, build a plot that:
+
+1. Shows `displ` (x) vs. `cty` (y)
+2. Colors the points by `drv` with `alpha = 0.7`
+3. Splits the plot into panels by `year`
+
+::: notes
+```r
+ggplot(mpg, aes(displ, cty, color = drv)) +
+  geom_point(alpha = 0.7) +
+  facet_wrap(~ year)
+```
+:::
+
+## References
+
+:::: {.columns}
+::: {.column width="68%"}
+::: {.small}
+Huber, S. (2025). Data analysis for decision-making. Hochschule Fresenius.
+
+GeeksforGeeks. (2025). Multivariate data visualization with R.
+
+Healy, K. (2018). Data visualization: A practical introduction. Princeton University Press.
+
+Wickham, H. (2016). ggplot2: Elegant graphics for data analysis (2nd ed.). Springer.
+
+Presentation (HTML / PDF)<br>
+<https://USERNAME.github.io/REPO/presentation.html>
+
+Handout (PDF)<br>
+<https://USERNAME.github.io/REPO/handout.pdf>
+
+GitHub Repository<br>
+<https://github.com/USERNAME/REPO>
+:::
+:::
+::: {.column width="32%"}
+```{r}
+#| echo: false
+#| fig-width: 3.2
+#| fig-height: 3.2
+repo_url <- "https://github.com/USERNAME/REPO"
+if (requireNamespace("qrcode", quietly = TRUE)) {
+  plot(qrcode::qr_code(repo_url))
+}
+```
+:::
+::::
+
