@@ -1,57 +1,39 @@
 ---
-title: "Visualizing Multiple Variables With R"
-subtitle: "Colour, Size and Small Multiples in ggplot2"
-shorttitle: "Visualizing Multiple Variables"
-
-author:
-  - name: "Thitaree Wayuphat (Matr. Nr. 401490841, wayuphat.thitaree@stud.hs-fresenius.de)"
-    corresponding: true
-    email: "wayuphat.thitaree@stud.hs-fresenius.de"
-    affiliations:
-      - name: "Hochschule Fresenius – University of Applied Sciences"
-        city: "Cologne"
-        country: "Germany"
-
-author-note:
-  correspondence-note: "Correspondence concerning this article should be addressed to Thitaree Wayuphat (Matr. Nr. 401490841), Hochschule Fresenius – University of Applied Sciences, Cologne, Germany. Email: wayuphat.thitaree@stud.hs-fresenius.de"
-
-course: "Data Analysis for Decision-Making (WS 2026)"
-professor: "Prof. Dr. Stephan Huber"
-duedate: "December 16, 2026"
-date: 2026-12-15
-date-format: "MMMM D, YYYY"
-
-abstract: |
-  This handout introduces how to visualize multiple variables simultaneously in R using the ggplot2 package. Using the built-in mpg fuel economy dataset, it demonstrates four practical techniques (colored scatter plots, faceted small multiples, grouped boxplots and correlation heatmaps) to uncover patterns across numerical and categorical variables and to support clear, data-driven decisions. The handout concludes with practical design guidelines and a short R exercise.
-
-keywords: [R programming, Data visualization, Multivariate analysis, ggplot2, Decision-making]
-
 bibliography: literatur.bib
-link-citations: true
-
+link-citations: false
 number-sections: false
 
 tbl-cap-location: top
 fig-cap-location: top
 
 format:
-  apaquarto-html:
-    theme: cosmo
+  html:
     csl: _extensions/wjschne/apaquarto/apa.csl
-
+    title: "Visualizing Multiple Variables With R"
+    author:
+      - name: "Thitaree Wayuphat (Matr. Nr. 401490841)"
+        email: "wayuphat.thitaree@stud.hs-fresenius.de"
+        affiliations:
+          - name: "Hochschule Fresenius – University of Applied Sciences"
+    date: 2026-12-16
+    theme: cosmo
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    toc-location: right
+    code-fold: false
+    code-copy: true
+    code-overflow: wrap
+    fig-width: 7
+    fig-height: 4.5
     include-in-header:
       text: |
         <style>
-
-        /* Academic color palette */
-
         :root {
           --ink: #26333b;
           --accent: #285d6b;
           --line: #dce5e7;
         }
-
-        /* General typography */
 
         body {
           color: var(--ink);
@@ -60,88 +42,26 @@ format:
           line-height: 1.65;
         }
 
-        /* Title block */
-
         #title-block-header .title {
           color: var(--ink);
           font-weight: 650;
-          letter-spacing: -.025em;
           line-height: 1.2;
         }
-
-        #title-block-header .subtitle {
-          color: #53636b;
-          font-size: 1.2rem;
-        }
-
-        #title-block-header .quarto-title-meta {
-          padding-top: .8rem;
-          border-top: 1px solid var(--line);
-          margin-top: 1.25rem;
-        }
-
-        .quarto-title-meta-heading {
-          color: #52616a;
-          letter-spacing: .045em;
-          font-weight: 650;
-        }
-
-        /* Headings and paragraphs */
 
         main h1, main h2, main h3 {
           color: var(--ink);
           font-weight: 620;
-          line-height: 1.25;
-        }
-
-        main h1 {
-          margin-top: 2rem;
-        }
-
-        main h2 {
-          margin-top: 1.4rem;
-        }
-
-        main p {
-          margin-bottom: .85rem;
         }
 
         a {
           color: var(--accent);
         }
 
-        /* Table of contents */
-
-        #TOC a,
-        #TOC .nav-link,
-        #TOC .nav-link.active,
-        #TOC .nav-link:hover {
-          color: var(--ink) !important;
-        }
-
         #TOC .nav-link.active {
-          border-left-color: var(--accent) !important;
+          color: var(--accent);
+          border-left-color: var(--accent);
           font-weight: 600;
         }
-
-        /* Inline R package and function names */
-
-        main :not(pre) > code:not(.sourceCode) {
-          color: inherit;
-          background: transparent;
-          padding: 0;
-          font-size: .94em;
-        }
-
-        main h1 code,
-        main h2 code,
-        main h3 code,
-        #TOC code {
-          color: inherit !important;
-          background: transparent !important;
-        }
-
-        /* R source code */
 
         pre.sourceCode {
           border: 1px solid var(--line);
@@ -149,87 +69,48 @@ format:
           padding: .8rem;
         }
 
-        /* Academic tables */
-
         .table {
           font-size: .94rem;
         }
 
-        .table thead {
-          border-top: 1.5px solid var(--ink);
-          border-bottom: 1.5px solid var(--ink);
-        }
-
-        .table tbody {
-          border-bottom: 1.5px solid var(--ink);
-        }
-
-        .table > :not(caption) > * > * {
-          border-left: none;
-          border-right: none;
-        }
-
-        .table caption,
         .figure-caption,
         .quarto-float-caption {
           color: var(--ink);
           text-align: left;
         }
 
-        /* Affidavit */
-
-        .callout.callout-style-default.callout-tip {
-          border-left-color: #3a9465;
-        }
-
-        .callout-tip .callout-header {
-          background: #e4f2e9 !important;
-          color: #245c40;
-        }
-
-        .callout-tip .callout-body {
-          font-size: .95rem;
-          overflow-wrap: anywhere;
-        }
-
-        /* References */
-
         #refs {
           font-size: .94rem;
         }
-
         </style>
 
-    embed-resources: true
-    toc: true
-    toc-depth: 2
-    toc-location: right
-    toc-title: "Table of Contents"
-    code-fold: false
-    code-copy: true
-    code-overflow: wrap
-    fig-width: 7
-    fig-height: 4.5
-
-    language:
-      title-block-published: "Last updated"
-
-  apaquarto-pdf:
-    documentmode: stu
+  pdf:
+    cite-method: citeproc
+    link-citations: false
+    csl: _extensions/wjschne/apaquarto/apa.csl
+    documentclass: article
     papersize: a4
+    pdf-engine: lualatex
+    mainfont: "TeX Gyre Termes"
+    fontsize: 12pt
+    geometry:
+      - margin=1in
     toc: false
-    keep-introduction-heading: true
-    fig-width: 5.8
-    fig-height: 2.6
-    mainfont: "Times New Roman"
-
+    number-sections: false
+    fig-width: 6
+    fig-height: 3.2
+    colorlinks: true
     header-includes:
-      - \usepackage{etoolbox}
+      - \usepackage{titlesec}
+      - \titleformat{\section}{\normalfont\normalsize\bfseries\centering}{}{0pt}{}
       - \usepackage{setspace}
+      - \usepackage{etoolbox}
       - \usepackage{fvextra}
       - \usepackage{xurl}
       - \fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
       - \AtBeginEnvironment{Highlighting}{\singlespacing}
+      - \setstretch{1.25}
+      - \setlength{\parindent}{0.5in}
 
 execute:
   echo: true
@@ -237,202 +118,306 @@ execute:
   message: false
 ---
 
+```{=latex}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+\vspace*{1.5cm}
+
+{\Large\bfseries Visualizing Multiple Variables With R\par}
+
+\vspace{2cm}
+
+Thitaree Wayuphat (Matr. Nr. 401490841)
+
+\vspace{0.4cm}
+
+Hochschule Fresenius -- University of Applied Sciences
+
+\vspace{0.4cm}
+
+Data Analysis for Decision-Making (WS 2026)
+
+\vspace{0.4cm}
+
+Prof. Dr. Stephan Huber
+
+\vspace{0.4cm}
+
+December 16, 2026
+
+\vfill
+
+\textbf{Author Note}
+
+\end{center}
+
+\noindent
+Correspondence concerning this article should be addressed to
+Thitaree Wayuphat (Matr. Nr. 401490841),
+Hochschule Fresenius -- University of Applied Sciences,
+Cologne, Germany.
+
+\noindent
+Email: \href{mailto:wayuphat.thitaree@stud.hs-fresenius.de}
+{wayuphat.thitaree@stud.hs-fresenius.de}
+
+\vspace{1cm}
+
+\end{titlepage}
+\setcounter{page}{2}
+```
+
+::: {.content-visible when-format="html"}
+
+Data Analysis for Decision-Making (WS 2026) · Prof. Dr. Stephan Huber · Examination: December 16, 2026
+
+### Author Note {.unlisted .unnumbered}
+
+Correspondence concerning this article should be addressed to Thitaree Wayuphat (Matr. Nr. 401490841), Hochschule Fresenius – University of Applied Sciences, Cologne, Germany.
+
+Email: [wayuphat.thitaree@stud.hs-fresenius.de](mailto:wayuphat.thitaree@stud.hs-fresenius.de)
+
+:::
+
+# Abstract {.unnumbered .unlisted}
+
+Business decisions often require managers to compare several variables at the same time. This handout introduces three visualization techniques in R using ggplot2: coloured scatter plots, bubble charts and small multiples. A fictional beauty retail business illustrates how sales revenue, profit, customer count, product category and customer segment can be visualized together. The examples demonstrate how charts can reveal business patterns and support managerial understanding. All data are simulated for educational purposes.
+
+**Keywords:** Data visualization, R, ggplot2, business analytics, sales performance, profit.
+
 ```{r}
 #| label: setup
 #| include: false
 
 library(ggplot2)
-library(plotly)
 
-# Built-in dataset: no external data needed.
-# Interactive hover text for the plotly version of Figure 1
+# Synthetic beauty retail dataset
 
-mpg$tooltip <- with(
-  mpg,
-  paste0(
-    manufacturer, " ", model,
-    "<br>Engine: ", displ, " L",
-    "<br>Highway: ", hwy, " mpg",
-    "<br>Drive: ", drv,
-    "<br>Cylinders: ", cyl
+sales_data <- data.frame(
+  product = rep(
+    c("Skincare", "Makeup", "Haircare"),
+    each = 4
+  ),
+
+  segment = rep(
+    c("Gen Z", "Adults", "Families", "Premium"),
+    times = 3
+  ),
+
+  sales_eur = c(
+    18000, 26000, 30000, 35000,
+    14000, 22000, 24000, 28000,
+    11000, 19000, 21000, 25000
+  ),
+
+  profit_eur = c(
+    4500, 7800, 9000, 12250,
+    2800, 4400, 4800, 5600,
+    3300, 5700, 6300, 7500
+  ),
+
+  customers = c(
+    240, 320, 350, 300,
+    280, 380, 420, 350,
+    180, 260, 310, 260
   )
+)
+
+sales_data$segment <- factor(
+  sales_data$segment,
+  levels = c(
+    "Gen Z", "Adults", "Families", "Premium"
+  )
+)
+
+product_colours <- c(
+  "Skincare" = "#4477AA",
+  "Makeup" = "#CC6677",
+  "Haircare" = "#228833"
+)
+
+theme_set(
+  theme_minimal(base_size = 11) +
+    theme(legend.position = "bottom",
+          panel.grid.minor = element_blank())
 )
 ```
 
-::: {.content-visible when-format="html"}
-
-Data Analysis for Decision-Making (WS 2026) · Prof. Dr. Stephan Huber · Due: December 16, 2026
-
-:::
-
-# 1 What Is Multivariate Data Visualization? {#introduction}
-
-## 1.1 Why Look at Several Variables at Once {#why-multivariate}
-
-In data analysis, we rarely look at one variable alone. Often, we want to see how two main numbers relate to each other while also checking whether that relationship changes across groups or categories [@Huber2025; @Wickham2016]. Because a screen or page only has two flat dimensions (`x` and `y`), `ggplot2` lets us map extra variables to visual properties such as **color**, **size** and **separate panels** [@Healy2018].
-
-This handout addresses the question: How can analysts show three or more variables in one readable graphic, and what does each technique reveal for decision-making?
-
-## 1.2 Matching Variable Types to Visual Channels {#visual-channels}
-
-Choosing the right visual channel makes a chart easy to read. @tbl-channels summarizes the rules used throughout this handout.
-
-| Channel | `ggplot2` argument | Best for | Practical limit |
-|:---|:---|:---|:---|
-| Position | `x`, `y` | Primary numerical variables | Two per panel |
-| Color | `color`, `fill` | Categorical groups | 6 categories or fewer |
-| Size | `size` | Numerical magnitude | One variable, avoid overlap |
-| Panels | `facet_wrap()` | Splitting a busy chart by group | Same axis scale in all panels |
-
-: Mapping Variable Types to Visual Channels {#tbl-channels}
-
-Human eyes judge position most accurately, so the most important numerical variables belong on the axes. Faceting splits one crowded chart into side-by-side panels with identical scales, which keeps comparisons fair [@Healy2018].
-
-# 2 Example Dataset: `mpg` {#dataset}
-
-To keep every example simple and reproducible, we use the `mpg` dataset built directly into `ggplot2`. It contains fuel economy data for 234 car models:
-
-- `displ`: Engine size in liters (numerical)
-- `hwy`: Highway fuel efficiency in miles per gallon (numerical)
-- `cyl`: Number of cylinders (numerical)
-- `class`: Type of car, such as `compact`, `suv` or `pickup` (categorical)
-- `drv`: Drive train: front-wheel (`f`), rear-wheel (`r`) or four-wheel (`4`) (categorical)
-
-```{r}
-#| label: load-data
-
-head(mpg[, c("displ", "hwy", "cyl", "class", "drv")], 4)
+```{=latex}
+\clearpage
 ```
 
-# 3 Four Core Multivariate Plots in R {#core-plots}
+# 1 Introduction
 
-## 3.1 Colored Scatter Plot with Size (4 Variables) {#scatter}
+Data visualization presents information graphically to help users identify patterns, relationships and differences [@Healy2018]. Managers often need to compare sales, profit and customer count before making decisions.
 
-A multidimensional scatter plot is ideal when you want to inspect the relationship between two continuous variables while simultaneously checking how subgroups and a fourth numerical metric behave [@GeeksforGeeks2025]. Here, we plot engine size (`x`) against highway mileage (`y`), distinguish drive trains by `color`, and scale point `size` by cylinder count. The code uses `knitr::is_html_output()` to produce an interactive plotly widget in HTML and a static ggplot2 figure in PDF from the same code.
+**Research question:** How can visualizing multiple variables in R help managers understand business performance?
+
+# 2 Understanding Variables
+
+A variable is a characteristic that can have different values. In a dataset, columns represent variables and rows represent observations.
+
+| Type | Meaning | Examples |
+|:-----|:--------|:---------|
+| Numerical | Measurable quantities | Sales, profit, customers |
+| Categorical | Groups or categories | Product, customer segment |
+
+: Types of variables
+
+For example, EUR 18,000 in sales is a numerical value, while Skincare is a categorical value.
+
+# 3 Multivariate Visualization With R
+
+Multivariate visualization displays more than two variables in a visualization to reveal relationships and differences simultaneously. R is a programming language for data analysis. Its ggplot2 package maps variables to graphical features [@wickham2016ggplot2].
+
+| Function or feature | Purpose |
+|:--------------------|:--------|
+| `ggplot()` | Initializes the plot |
+| `aes()` | Maps variables to visual features |
+| `geom_point()` | Displays observations as points |
+| `colour` | Distinguishes categories |
+| `size` | Represents numerical quantities |
+| `facet_wrap()` | Creates separate panels |
+
+: Basic ggplot2 functions and visual mappings
+
+# 4 Business Scenario and Dataset
+
+A fictional beauty retailer sells Skincare, Makeup and Haircare to four customer segments: Gen Z, Adults, Families and Premium. The simulated dataset contains 12 observations and five variables. Each row represents one product–segment combination.
+
+```{r}
+#| label: tbl-dataset
+#| tbl-cap: "Example Observations From the Dataset"
+#| echo: false
+knitr::kable(head(sales_data, 3),
+  col.names = c("Product", "Segment", "Sales (EUR)",
+                "Profit (EUR)", "Customers"),
+  format.args = list(big.mark = ","))
+```
+
+# 5 Visualization Techniques
+
+## 5.1 Scatter Plot
+
+A scatter plot uses points to show relationships between two numerical variables and identify patterns or unusual observations.
+
+**Business example.** The X-axis shows sales, the Y-axis shows profit, and colour distinguishes product categories. Each point represents one observation.
 
 ```{r}
 #| label: fig-scatter
-#| fig-cap: "Engine Size, Highway Mileage, Drive Train and Cylinders"
+#| fig-cap: "Sales and Profit by Product Category"
 #| out-width: "100%"
-#| tidy: false
 
-p <- ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
-  geom_point(aes(size = cyl, text = tooltip), alpha = 0.7) +
-  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8) +
-  labs(x = "Engine Size (Liters)", y = "Highway MPG",
-       color = "Drive Train", size = "Cylinders") +
-  theme_minimal()
-
-if (knitr::is_html_output()) {
-  ggplotly(p, tooltip = "text")
-} else {
-  p
-}
+ggplot(sales_data,
+       aes(x = sales_eur, y = profit_eur,
+           colour = product)) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = product_colours) +
+  labs(
+    x = "Sales Revenue (EUR)",
+    y = "Profit (EUR)",
+    colour = "Product"
+  )
 ```
 
-::: {.content-visible when-format="html"}
+**Interpretation.** Points further right indicate higher sales, and higher points indicate higher profit. Premium Skincare has the highest sales (EUR 35,000) and profit (EUR 12,250). Premium Haircare earns more profit than Premium Makeup despite lower sales.
 
-**Try it:** Hover over a point for the car model and its values. Click a drive train in the legend to hide it, or double-click to isolate it. Drag to zoom and double-click the plot area to reset. The PDF version shows the same chart without these controls.
+## 5.2 Bubble Chart
 
-:::
+A bubble chart extends a scatter plot by using bubble area to represent an additional numerical variable. It helps compare quantities alongside relationships.
 
-*Takeaway:* Overall, larger engines with more cylinders (larger circles) consume more fuel, resulting in lower highway MPG. However, adding trend lines reveals clear group differences: front-wheel drive vehicles (`f`, green) achieve the highest fuel efficiency for smaller engines, whereas rear-wheel drive vehicles (`r`, blue) maintain a flatter slope, losing less efficiency as engine size increases. For a buyer or fleet manager, this shows that front-wheel drive is best for compact, fuel-saving needs, while rear-wheel drive offers more stable efficiency among high-displacement engines.
-
-## 3.2 Faceted Scatter Plot (Small Multiples) {#facets}
-
-When too many categories are plotted in a single panel, overlapping points make subgroup patterns hard to distinguish. Using `facet_wrap(~ class)` solves this by splitting the data into a grid of small multiples, one panel per vehicle class, while locking all panels to identical x- and y-axis scales for fair visual comparison [@Healy2018]:
+**Business example.** `size = customers` adds customer count. Larger bubbles represent more customers.
 
 ```{r}
-#| label: fig-facet
-#| fig-cap: "Engine Size vs. Highway Mileage Across Vehicle Classes"
-#| fig-height: 3.2
+#| label: fig-bubbles
+#| fig-cap: "Sales, Profit and Customer Count"
+#| out-width: "100%"
 
-ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
+ggplot(sales_data,
+       aes(x = sales_eur, y = profit_eur,
+           colour = product, size = customers)) +
   geom_point(alpha = 0.75) +
-  facet_wrap(~ class, nrow = 2) +
-  labs(x = "Engine Size (Liters)", y = "Highway MPG", color = "Drive") +
-  theme_bw() +
-  theme(legend.position = "bottom")
+  scale_colour_manual(values = product_colours) +
+  scale_size_area(max_size = 10) +
+  labs(
+    x = "Sales Revenue (EUR)",
+    y = "Profit (EUR)",
+    colour = "Product",
+    size = "Customers"
+  )
 ```
 
-*Takeaway:* Faceting immediately reveals structural differences across segments that would otherwise be hidden in a single plot. Compact, midsize and subcompact cars cluster in the upper-left region (smaller engines, 25–44 MPG) and rely primarily on front-wheel drive (`f`), whereas pickups and SUVs sit in the lower-right region (larger engines, 12–25 MPG) dominated by four-wheel drive (`4`). Meanwhile, 2-seaters stand out as high-displacement sports cars using rear-wheel drive (`r`) that still maintain moderate highway efficiency around 23–26 MPG.
+**Interpretation.** Makeup for Families has the largest bubble (420 customers) but earns EUR 4,800 in profit. Premium Skincare has 300 customers and earns EUR 12,250. More customers do not necessarily mean higher profit.
 
-## 3.3 Grouped Boxplots (2 Categories + 1 Number) {#boxplots}
+## 5.3 Small Multiples
 
-When comparing a numerical outcome across two categorical variables simultaneously, grouped boxplots are more informative than bar charts because they display the full distribution (the median as center line, the interquartile range as box height, and outliers as individual dots) rather than hiding variation behind simple averages [@Wickham2016]:
+Small multiples are smaller charts showing different groups of the same dataset. They simplify group comparisons and reduce visual clutter.
+
+**Business example.** `facet_wrap(~ segment)` creates four customer-segment panels with consistent axis scales and colours.
 
 ```{r}
-#| label: fig-boxplot
-#| fig-cap: "Highway Mileage Distribution by Vehicle Class and Drive Train"
-#| fig-height: 3
+#| label: fig-facets
+#| fig-cap: "Sales and Profit Across Customer Segments"
+#| fig-height: 3.8
+#| out-width: "100%"
 
-ggplot(mpg, aes(x = class, y = hwy, fill = drv)) +
-  geom_boxplot(alpha = 0.85) +
-  labs(x = "Vehicle Class", y = "Highway MPG", fill = "Drive") +
-  theme_minimal()
+ggplot(sales_data,
+       aes(x = sales_eur, y = profit_eur,
+           colour = product)) +
+  geom_point(size = 3) +
+  facet_wrap(~ segment, ncol = 2) +
+  scale_colour_manual(values = product_colours) +
+  scale_x_continuous(
+    labels = function(x) paste0(x / 1000, "k")
+  ) +
+  labs(
+    x = "Sales Revenue (EUR)",
+    y = "Profit (EUR)",
+    colour = "Product"
+  ) +
+  theme(
+    legend.position = "bottom"
+  )
 ```
 
-*Takeaway:* Within the same vehicle class (such as compact, midsize or subcompact), front-wheel drive (`f`, green) consistently delivers a higher median highway MPG than four-wheel drive (`4`, red) or rear-wheel drive (`r`, blue). Moreover, front-wheel drive compact and subcompact models exhibit wider upward spreads and high-efficiency outliers exceeding 40 MPG, whereas pickups and SUVs cluster tightly around low medians (17–18 MPG) with minimal variation, confirming that vehicle class and drivetrain together strongly constrain fuel economy.
+**Interpretation.** Premium customers generate the highest profit within each product category. Skincare earns EUR 12,250 among Premium customers compared with EUR 4,500 among Gen Z customers.
 
-## 3.4 Correlation Heatmap (Multiple Numbers) {#heatmap}
+# 6 Comparison of Visualization Techniques
 
-When screening multiple numerical variables simultaneously, a correlation heatmap summarizes all pairwise Pearson correlation coefficients (ranging from $-1$ to $+1$) in a single color-coded matrix [@GeeksforGeeks2025]. A diverging color palette, where deep red indicates strong positive correlation, white no linear relationship and deep blue strong negative correlation, lets analysts detect key drivers and redundant variables at a glance:
+| Technique | Main purpose | Variables displayed |
+|:----------|:-------------|:--------------------|
+| Coloured scatter plot | Examine relationships | Sales, profit, product |
+| Bubble chart | Compare quantities | Sales, profit, product, customers |
+| Small multiples | Compare groups | Sales, profit, product, segment |
+
+: Comparison of visualization techniques
+
+Managers can use these techniques to identify promising products, evaluate customer volume and compare customer segments.
+
+# 7 Limitations and Conclusion
+
+The dataset is simulated and cannot represent actual market conditions. Visualization reveals relationships but cannot establish causality. Clear labels, consistent colours and comparable scales improve readability.
+
+Scatter plots reveal relationships, bubble charts add numerical information and small multiples support group comparisons. R and ggplot2 provide reproducible tools for preliminary business analysis.
+
+# 8 Class Assignment
+
+**Estimated time: 5–6 minutes.** Run the setup chunk and then use the beauty retail dataset.
+
+1. Run the bubble chart code in RStudio.
+2. Identify the product and segment with the highest profit.
+3. Identify the largest bubble.
+4. Compare the Premium and Gen Z panels.
+5. Change the following value and rerun the chart.
 
 ```{r}
-#| label: fig-heatmap
-#| fig-cap: "Correlation Heatmap of Numerical Variables in mpg"
-#| fig-height: 3
-
-num_vars <- mpg[, c("displ", "cyl", "cty", "hwy")]
-corr_df <- as.data.frame(as.table(cor(num_vars)))
-
-ggplot(corr_df, aes(x = Var1, y = Var2, fill = Freq)) +
-  geom_tile(color = "white") +
-  geom_text(aes(label = round(Freq, 2)), size = 3.5) +
-  scale_fill_gradient2(low = "#2b8cbe", mid = "white",
-                       high = "#e34a33", midpoint = 0) +
-  labs(x = "", y = "", fill = "Correlation") +
-  theme_minimal()
+#| eval: false
+sales_data$profit_eur[1] <- 6500
 ```
 
-*Takeaway:* The heatmap reveals two distinct clusters of strong linear relationships. First, city (`cty`) and highway (`hwy`) fuel efficiency move almost identically ($r = 0.96$), just as engine displacement (`displ`) and cylinder count (`cyl`) are tightly coupled ($r = 0.93$). Second, both engine metrics show strong negative correlations with fuel economy ($r = -0.76$ to $-0.81$), confirming that larger, multi-cylinder engines systematically penalize mileage. For decision-makers and analysts, this signals high redundancy (multicollinearity) between `displ` and `cyl`, meaning either metric alone captures most of the engine-size effect in downstream regression models.
-
-# 4 Practical Tips and Limitations {#tips}
-
-- **Fix overlapping points:** Use `alpha` (transparency) or `geom_jitter()` when points sit on top of each other [@Wickham2016].
-- **Keep it simple:** Avoid mapping more than four variables in a single panel; use `facet_wrap()` when a plot looks crowded.
-- **Mind the data:** The `mpg` dataset is small and covers only two model years (1999 and 2008). Patterns shown here describe these 234 models and do not prove causal effects.
-- **Interactivity is optional:** Hover and zoom help exploration in HTML, but the PDF version must remain readable on its own.
-
-# 5 Conclusion {#conclusion}
-
-Position, color, size and panels each carry one piece of information, and combining them lets a single graphic answer several questions at once. ggplot2 provides the visual structure, plotly adds optional interactivity, and Quarto publishes HTML and PDF from one source. Used with care (few variables per panel, clear colors, honest scales), these techniques make exploration faster and communication clearer.
-
-# 6 Class Assignment {#class-assignment}
-
-Using the `mpg` dataset in R, build a multivariate plot step by step:
-
-1. Create a scatter plot with `displ` on the x-axis and `cty` (city mileage) on the y-axis.
-
-2. Color the points by `drv` (drive train) and add `alpha = 0.7`.
-
-3. Split the plot into separate panels by `year` using `facet_wrap(~ year)`.
-
-4. Compare 1999 and 2008: Which drive train is the most fuel-efficient in both years?
-
-```{r}
-#| label: fig-exercise
-#| fig-cap: "Exercise Output: City Mileage by Engine Size, Drive Train and Model Year"
-#| fig-height: 2.6
-
-ggplot(mpg, aes(x = displ, y = cty, color = drv)) +
-  geom_point(alpha = 0.7) +
-  facet_wrap(~ year) +
-  labs(x = "Engine Size (Liters)", y = "City MPG", color = "Drive") +
-  theme_minimal()
-```
-
-*Interpretation:* Comparing 1999 and 2008 shows that engine sizes expanded slightly in 2008, while front-wheel drive (`f`) remained the most fuel-efficient option in both years.
+Explain how the chart changes and identify one limitation of the dataset.
 
 ```{=latex}
 \clearpage
@@ -440,31 +425,29 @@ ggplot(mpg, aes(x = displ, y = cty, color = drv)) +
 \singlespacing
 ```
 
-::: {.callout-tip #affidavit icon=false}
+::: {.callout-tip icon=false}
 
-## Affidavit
+# Affidavit {.unnumbered .unlisted}
 
-I hereby affirm that this submitted paper was authored unaided and solely by me. Additionally, no other sources than those in the reference list were used. Parts of this paper, including tables and figures, that have been taken either verbatim or analogously from other works have in each case been properly cited with regard to their origin and authorship. This paper either in parts or in its entirety, be it in the same or similar form, has not been submitted to any other examination board and has not been published.
+Insert the official affidavit required by the university here. Confirm that its declaration accurately reflects your work and any permitted use of AI assistance before signing.
 
-I acknowledge that the university may use plagiarism detection software to check my thesis or written work. I agree to cooperate with any investigation of suspected plagiarism and to provide any additional information or evidence requested by the university.
+**Submission Checklist**
 
-**Checklist:**
-
-- [x] My handout contains 3–5 pages of text (The front page, the affidavit, and the reference list do not count).
+- [x] My handout contains 3–5 pages of text, excluding the front page, affidavit and references.
 - [x] My submission contains the Quarto file of the handout.
 - [x] My submission contains the Quarto file of the presentation.
 - [x] My submission contains the HTML file of the handout.
 - [x] My submission contains the HTML file of the presentation.
 - [x] My submission contains the PDF file of the handout.
 - [x] My submission contains the PDF file of the presentation.
-- [x] The title page of my presentation and handout contain personal details (name, email, matriculation number).
-- [x] My handout contains a bibliography, created using BibTeX with an APA citation style.
-- [x] Either the handout or the presentation contains R code that verifies my expertise in coding.
-- [x] The Affidavit is filled out correctly.
-- [x] The PDF and HTML files of the presentation and the handout are published on GitHub Pages.
-- [x] I submitted a pull request to the repository <https://github.com/hubchev/make_a_pull_request>, where I added my GitHub username and the repository related to this submission to the file `dadm_ws26.md`.
+- [x] The title pages contain my name, email and matriculation number.
+- [x] My handout contains a bibliography using BibTeX and APA citation style.
+- [x] My handout or presentation contains R code demonstrating my coding skills.
+- [x] The affidavit is completed correctly.
+- [x] My HTML and PDF files are published on GitHub Pages.
+- [x] I submitted the required pull request to the repository <https://github.com/hubchev/make_a_pull_request>.
 
-Thitaree Wayuphat, December 16, 2026, Cologne
+[Thitaree Wayuphat][16.12.2026][Cologne]
 
 :::
 

@@ -1,286 +1,42 @@
 ---
-pagetitle: "Visualizing Multiple Variables With R"
 lang: en
 bibliography: literatur.bib
 csl: _extensions/wjschne/apaquarto/apa.csl
-link-citations: true
-
 format:
   revealjs:
-    output-file: presentation.html
     theme: simple
     width: 1280
     height: 720
     margin: 0.06
     center: false
-    slide-level: 2
-    slide-number: true
     transition: none
-    controls: true
-    progress: true
+    slide-number: true
     embed-resources: true
     code-copy: true
-    code-overflow: wrap
-    incremental: false
-    pdf-separate-fragments: false
-    show-notes: false
+    highlight-style: github
     include-in-header:
       text: |
         <style>
-        :root {
-          --accent: #285D6B;
-          --ink: #26333B;
-          --muted: #64747C;
-          --line: #DCE5E7;
-        }
-
-        .reveal {
-          font-family: Calibri, "Segoe UI", Arial, sans-serif;
-          font-size: 30px;
-          color: var(--ink);
-          background: #FFFFFF;
-        }
-
-        .reveal h1, .reveal h2, .reveal h3 {
-          font-family: Calibri, "Segoe UI", Arial, sans-serif;
-          text-transform: none;
-          letter-spacing: -0.02em;
-          font-weight: 600;
-          color: var(--accent);
-        }
-
-        .reveal h2 {
-          font-size: 1.38em;
-          line-height: 1.15;
-          border-bottom: 2px solid var(--accent);
-          padding-bottom: 15px;
-          margin-bottom: 24px;
-        }
-
-        .reveal h3 {
-          font-size: 1em;
-          margin-bottom: 10px;
-        }
-
-        .reveal p {
-          line-height: 1.35;
-        }
-
-        .reveal a {
-          color: var(--accent);
-        }
-
-        .reveal strong {
-          color: var(--accent);
-          font-weight: 650;
-        }
-
-        .reveal pre {
-          width: 100%;
-          box-sizing: border-box;
-          box-shadow: none;
-          border-left: 3px solid var(--accent);
-          background: #F7F9FA;
-          font-size: 0.55em;
-          margin: 12px 0;
-        }
-
-        .reveal pre code {
-          max-height: none;
-          box-sizing: border-box;
-          padding: 14px;
-          line-height: 1.35;
-          white-space: pre-wrap;
-          overflow-wrap: anywhere;
-          overflow-x: auto;
-          scrollbar-width: thin;
-        }
-
-        .reveal div.sourceCode,
-        .reveal pre.sourceCode {
-          overflow-x: auto;
-          scrollbar-width: thin;
-        }
-
-        .reveal pre code > span {
-          white-space: pre-wrap;
-          overflow-wrap: anywhere;
-        }
-
-        .reveal :not(pre) > code {
-          font-size: 0.9em;
-          color: var(--accent);
-        }
-
-        .reveal table {
-          font-size: 0.72em;
-          margin: 10px auto;
-        }
-
-        .reveal table th {
-          color: var(--accent);
-        }
-
-        .muted {
-          color: var(--muted);
-          font-size: 0.75em;
-        }
-
-        .micro {
-          color: var(--muted);
-          font-size: 0.56em;
-          line-height: 1.35;
-          margin-top: 12px;
-        }
-
-        .eyebrow {
-          color: var(--muted);
-          font-size: 0.65em;
-          text-transform: uppercase;
-          letter-spacing: 0.09em;
-          font-weight: 600;
-          margin-bottom: 8px;
-        }
-
-        .rule {
-          border-top: 1px solid var(--line);
-          margin: 22px 0;
-        }
-
-        .takeaway {
-          color: var(--accent);
-          font-size: 0.92em;
-          font-weight: 600;
-          text-align: center;
-          border-top: 1px solid var(--line);
-          padding-top: 14px;
-          margin-top: 14px;
-        }
-
-        .title-page h2 {
-          border-bottom: none;
-          font-size: 1.85em;
-          max-width: 1080px;
-          margin-top: 65px;
-          line-height: 1.15;
-        }
-
-        .title-sub {
-          font-size: 1.02em;
-          color: var(--muted);
-          margin-bottom: 48px;
-        }
-
-        .title-meta {
-          font-size: 0.72em;
-          line-height: 1.65;
-          border-top: 2px solid var(--accent);
-          padding-top: 22px;
-        }
-
-        .two-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 48px;
-          align-items: start;
-        }
-
-        .three-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 30px;
-          align-items: start;
-        }
-
-        .metric-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 26px 30px;
-          margin: 25px 0;
-        }
-
-        .metric-item {
-          border-bottom: 1px solid var(--line);
-          padding-bottom: 14px;
-          font-size: 0.92em;
-        }
-
-        .flow-item {
-          border-left: 3px solid var(--accent);
-          padding: 10px 0 10px 18px;
-          margin: 16px 0;
-          font-weight: 600;
-        }
-
-        .ecosystem {
-          display: flex;
-          justify-content: space-between;
-          align-items: stretch;
-          text-align: center;
-          margin: 28px 0;
-          gap: 18px;
-        }
-
-        .ecosystem-node {
-          flex: 1;
-          padding: 18px 8px;
-          border-top: 2px solid var(--accent);
-          border-bottom: 1px solid var(--line);
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-        }
-
-        .ecosystem-arrow {
-          color: var(--accent);
-          font-size: 1.1em;
-          align-self: center;
-        }
-
-        .line-icon {
-          width: 52px;
-          height: 52px;
-          fill: none;
-          stroke: var(--accent);
-          stroke-width: 1.5;
-          stroke-linecap: round;
-          stroke-linejoin: round;
-          margin-bottom: 14px;
-        }
-
-        .limit-item {
-          text-align: center;
-          padding-top: 16px;
-        }
-
-        .limit-item p {
-          font-size: 0.82em;
-          color: var(--muted);
-          line-height: 1.5;
-        }
-
-        .reveal .thank-you h2 {
-          border: none;
-          font-size: 2.2em;
-          margin-top: 135px;
-          text-align: center;
-        }
-
-        .thank-you-content {
-          text-align: center;
-          line-height: 1.7;
-        }
-
-        .reveal #refs {
-          font-size: 0.63em;
-          line-height: 1.3;
-        }
-
-        .reveal #refs .csl-entry {
-          margin-bottom: 12px;
-        }
+        :root { --r-background-color: #F8F7F4; --r-main-color: #26333B; --r-heading-color: #285D6B; --r-main-font: Arial, sans-serif; --r-heading-font: Arial, sans-serif; --r-main-font-size: 30px; }
+        .reveal { font-family: Arial, sans-serif; font-size: 30px; color: #26333B; }
+        .reveal .slide-background { background-color: #F8F7F4; }
+        .reveal h2 { font-size: 1.65em; color: #285D6B; text-transform: none; border-bottom: 2px solid #D4E1DF; padding-bottom: .2em; margin-bottom: .45em; }
+        .reveal h1 { color: #285D6B; text-transform: none; }
+        .reveal p, .reveal li { line-height: 1.3; }
+        .reveal table { font-size: .75em; }
+        .reveal pre { width: 100%; font-size: .64em; box-shadow: none; }
+        .reveal pre code { background: #FFFFFF; padding: 10px; max-height: 420px; }
+        .reveal .insight { border-left: 5px solid #285D6B; padding: .3em .65em; background: #E7EFED; font-size: .83em; }
+        .reveal .small-note { font-size: .68em; color: #53636B; }
+        .reveal .cover { text-align: center; padding-top: 65px; }
+        .reveal .cover h1 { font-size: 2.05em; line-height: 1.12; margin-bottom: .7em; }
+        .reveal .cover p { font-size: .85em; margin: .45em 0; }
+        .reveal .chart-text { font-size: .84em; }
+        .reveal .chart-text p { margin: .45em 0; }
+        .reveal .chart-text pre { font-size: .72em; }
+        .reveal .slide img { margin: 0; }
+        .reveal #refs { font-size: .85em; }
         </style>
-
 execute:
   echo: false
   warning: false
@@ -290,411 +46,335 @@ execute:
 ```{r}
 #| label: setup
 #| include: false
-
 library(ggplot2)
-library(plotly)
-
-# Hover text for the interactive scatter plot
-mpg$tooltip <- with(
-  mpg,
-  paste0(
-    manufacturer, " ", model,
-    "<br>Engine: ", displ, " L",
-    "<br>Highway: ", hwy, " mpg",
-    "<br>Drive: ", drv,
-    "<br>Cylinders: ", cyl
-  )
+sales_data <- data.frame(
+  product = rep(c("Skincare", "Makeup", "Haircare"), each = 4),
+  segment = rep(c("Gen Z", "Adults", "Families", "Premium"), times = 3),
+  sales_eur = c(18000,26000,30000,35000,14000,22000,24000,28000,11000,19000,21000,25000),
+  profit_eur = c(4500,7800,9000,12250,2800,4400,4800,5600,3300,5700,6300,7500),
+  customers = c(240,320,350,300,280,380,420,350,180,260,310,260)
 )
+sales_data$segment <- factor(sales_data$segment,
+  levels = c("Gen Z", "Adults", "Families", "Premium"))
+product_colours <- c(Skincare = "#4477AA", Makeup = "#CC6677", Haircare = "#228833")
+theme_set(theme_minimal(base_size = 15) + theme(
+  plot.background = element_rect(fill = "#F8F7F4", colour = NA),
+  panel.background = element_rect(fill = "#F8F7F4", colour = NA),
+  panel.grid.minor = element_blank(), legend.position = "bottom",
+  text = element_text(colour = "#26333B")))
+base_plot <- ggplot(sales_data, aes(sales_eur, profit_eur, colour = product)) +
+  scale_colour_manual(values = product_colours) +
+  labs(x = "Sales revenue (EUR)", y = "Profit (EUR)", colour = "Product")
 ```
 
+## {.unnumbered}
 
-## Visualizing Multiple Variables With R {.title-page}
+::: {.cover}
+<h1>Visualizing Multiple Variables<br>With R</h1>
 
-::: {.title-sub}
-Colour, Size and Small Multiples in ggplot2
-:::
-
-::: {.title-meta}
-
-**Thitaree Wayuphat**
-
-Matriculation Number: 401490841
+Thitaree Wayuphat (Matr. Nr. 401490841)
 
 wayuphat.thitaree@stud.hs-fresenius.de
 
-Hochschule Fresenius – University of Applied Sciences, Cologne
+Hochschule Fresenius – University of Applied Sciences
 
 Data Analysis for Decision-Making (WS 2026)
 
 Prof. Dr. Stephan Huber
 
 December 16, 2026
-
 :::
 
 
-## From Many Variables to One Clear Picture
-
-<div class="two-grid">
-
-<div>
-
-<div class="eyebrow">The challenge</div>
-
-<div class="flow-item">A page has only two axes</div>
-
-<div style="color:#285D6B; margin-left:18px;">↓</div>
-
-<div class="flow-item">Real data has many variables</div>
-
-<div style="color:#285D6B; margin-left:18px;">↓</div>
-
-<div class="flow-item">Crowded charts hide patterns</div>
-
-</div>
-
-<div>
-
-<div class="eyebrow">The visual channels</div>
-
-<div class="metric-grid">
-<div class="metric-item">Position</div>
-<div class="metric-item">Color</div>
-<div class="metric-item">Size</div>
-<div class="metric-item">Panels</div>
-</div>
-
-</div>
-
-</div>
-
-::: {.takeaway}
-
-How can we show several variables in one graphic without losing clarity?
-
-:::
-
-::: {.micro}
-[@Huber2025; @Wickham2016; @Healy2018] · Handout §1.
-:::
-
-
-## Matching Variable Types to Visual Channels
-
-| Channel | `ggplot2` argument | Best for | Practical limit |
-|:---|:---|:---|:---|
-| Position | `x`, `y` | Primary numerical variables | Two per panel |
-| Color | `color`, `fill` | Categorical groups | 6 categories or fewer |
-| Size | `size` | Numerical magnitude | One variable |
-| Panels | `facet_wrap()` | Splitting a busy chart | Same axis scale |
-
-::: {.takeaway}
-
-Human eyes judge position best, so the key numbers belong on the axes.
-
-:::
-
-::: {.micro}
-[@Healy2018] · Handout §1.2.
-:::
-
-
-## Example Dataset: `mpg`
+## Why Visualize Data?
 
 :::: {.columns}
+::: {.column width="45%"}
+| Sales (EUR) | Profit (EUR) |
+|---:|---:|
+| 18,000 | 4,500 |
+| 26,000 | 7,800 |
+| 30,000 | 9,000 |
+| 35,000 | 12,250 |
 
-::: {.column width="46%"}
-
-234 car models, built into `ggplot2`
-
-<div class="metric-grid" style="grid-template-columns:1fr;">
-<div class="metric-item"><code>displ</code> · engine size (L)</div>
-<div class="metric-item"><code>hwy</code> · highway miles per gallon</div>
-<div class="metric-item"><code>cyl</code> · number of cylinders</div>
-<div class="metric-item"><code>class</code> · type of car</div>
-<div class="metric-item"><code>drv</code> · drive train (f, r, 4)</div>
-</div>
-
+- Identify patterns
+- Understand relationships
+- Compare performance
 :::
-
-::: {.column width="50%"}
-
+::: {.column width="55%"}
 ```{r}
-#| label: load-data
-#| echo: true
-
-library(ggplot2)
-head(mpg[, c("displ", "hwy", "cyl",
-             "class", "drv")], 4)
-```
-
-::: {.muted}
-No download needed: fully reproducible.
-:::
-
-:::
-
-::::
-
-::: {.micro}
-Handout §2.
-:::
-
-
-## Plot 1: Color and Size (4 Variables)
-
-```{r}
-#| label: scatter
-#| echo: true
-#| output-location: column
-
-p <- ggplot(mpg, aes(displ, hwy, color = drv)) +
-  geom_point(aes(size = cyl, text = tooltip),
-             alpha = 0.7) +
-  geom_smooth(method = "lm", se = FALSE) +
-  labs(x = "Engine Size (L)", y = "Highway MPG",
-       color = "Drive", size = "Cylinders") +
-  theme_minimal(base_size = 11)
-
-ggplotly(p, tooltip = "text",
-         width = 560, height = 380)
-```
-
-::: {.takeaway}
-
-Bigger engines use more fuel. Front-wheel drive is most efficient with small engines.
-
-:::
-
-::: {.micro}
-Hover for the car model · [@GeeksforGeeks2025] · Handout §3.1.
-:::
-
-
-## Plot 2: Small Multiples with `facet_wrap()`
-
-```{r}
-#| label: facet
-#| echo: true
-#| output-location: column
 #| fig-width: 6
-#| fig-height: 4.2
-#| dpi: 120
-#| out-width: "100%"
-
-ggplot(mpg, aes(displ, hwy, color = drv)) +
-  geom_point(alpha = 0.75) +
-  facet_wrap(~ class, nrow = 2) +
-  labs(x = "Engine Size (L)",
-       y = "Highway MPG", color = "Drive") +
-  theme_bw(base_size = 10) +
-  theme(legend.position = "bottom")
-```
-
-::: {.takeaway}
-
-Compact cars: small engines, front-wheel drive. Pickups and SUVs: large engines, four-wheel drive.
-
-:::
-
-::: {.micro}
-Same axis scale in every panel · [@Healy2018] · Handout §3.2.
-:::
-
-
-## Plot 3: Grouped Boxplots
-
-```{r}
-#| label: boxplot
-#| echo: true
-#| output-location: column
-#| fig-width: 6
-#| fig-height: 4
-#| dpi: 120
-#| out-width: "100%"
-
-ggplot(mpg, aes(class, hwy, fill = drv)) +
-  geom_boxplot(alpha = 0.85) +
-  labs(x = "Vehicle Class",
-       y = "Highway MPG", fill = "Drive") +
-  theme_minimal(base_size = 11)
-```
-
-::: {.takeaway}
-
-In the same class, front-wheel drive has the highest median highway MPG.
-
-:::
-
-::: {.micro}
-Median, interquartile range and outliers · [@Wickham2016] · Handout §3.3.
-:::
-
-
-## Plot 4: Correlation Heatmap
-
-```{r}
-#| label: heatmap
-#| echo: true
-#| output-location: column
-#| fig-width: 5
 #| fig-height: 3.8
-#| dpi: 120
 #| out-width: "100%"
+ggplot(subset(sales_data, product == "Skincare"), aes(sales_eur, profit_eur)) +
+  geom_point(size = 4, colour = "#4477AA") +
+  labs(x = "Sales (EUR)", y = "Profit (EUR)")
+```
+:::
+::::
 
-nums <- mpg[, c("displ", "cyl", "cty", "hwy")]
-cdf  <- as.data.frame(as.table(cor(nums)))
+::: {.small-note}
+Visualization makes patterns easier to recognize [@Healy2018].
+:::
 
-ggplot(cdf, aes(Var1, Var2, fill = Freq)) +
-  geom_tile(color = "white") +
-  geom_text(aes(label = round(Freq, 2))) +
-  scale_fill_gradient2(low = "#2b8cbe",
-    mid = "white", high = "#e34a33",
-    midpoint = 0) +
-  labs(x = "", y = "", fill = "r") +
-  theme_minimal(base_size = 11)
+
+## Variables and Their Types
+
+A variable is a characteristic that can have different values.
+
+| Product | Sales (EUR) | Profit (EUR) |
+|:---|---:|---:|
+| Skincare | 18,000 | 4,500 |
+| Makeup | 14,000 | 2,800 |
+
+**Columns = variables · Rows = observations**
+
+:::: {.columns}
+::: {.column width="50%"}
+**Numerical**
+
+Measurable quantities: sales, profit, customer count.
+:::
+::: {.column width="50%"}
+**Categorical**
+
+Groups: product category, customer segment.
+:::
+::::
+
+
+## Multivariate Visualization
+
+Displaying more than two variables in one visualization.
+
+```{r}
+#| fig-width: 4.2
+#| fig-height: 3.7
+#| layout-ncol: 3
+#| fig-show: hold
+base_plot + geom_point(size = 3, colour = "#64748B") + ggtitle("2 variables") + theme(legend.position = "none", plot.title = element_text(size = 17))
+base_plot + geom_point(size = 3) + ggtitle("3 variables: colour") + theme(legend.position = "none", plot.title = element_text(size = 17))
+base_plot + geom_point(aes(size = customers), alpha = .75) + scale_size_area(max_size = 8) + ggtitle("4 variables: size") + theme(legend.position = "none", plot.title = element_text(size = 17))
 ```
 
-::: {.takeaway}
-
-Engine size and cylinders are redundant (r = 0.93). Both lower fuel economy.
-
-:::
-
-::: {.micro}
-Pearson correlation, from −1 to +1 · [@GeeksforGeeks2025] · Handout §3.4.
+::: {.insight}
+Position shows sales and profit. Colour adds product. Bubble area adds customers.
 :::
 
 
-## Design Tips & Limitations
+## R and ggplot2
 
-<div class="three-grid" style="margin-top:35px;">
+R is a programming language for data analysis and visualization.
 
-<div class="limit-item">
+| Component | Meaning |
+|:---|:---|
+| `ggplot(sales_data)` | Which data? |
+| `aes()` | Which variables go where? |
+| `geom_point()` | How are observations drawn? |
 
-<svg class="line-icon" viewBox="0 0 24 24">
-<circle cx="8" cy="9" r="3"/>
-<circle cx="14" cy="11" r="3"/>
-<circle cx="11" cy="16" r="3"/>
-</svg>
+```{r}
+#| echo: true
+#| eval: false
+ggplot(sales_data, aes(x = sales_eur, y = profit_eur)) +
+  geom_point()
+```
 
-<h3>Overlap</h3>
-
-<p>
-Use <code>alpha</code> or <code>geom_jitter()</code><br>
-for crowded points
-</p>
-
-</div>
-
-<div class="limit-item">
-
-<svg class="line-icon" viewBox="0 0 24 24">
-<rect x="3" y="3" width="8" height="8"/>
-<rect x="13" y="3" width="8" height="8"/>
-<rect x="3" y="13" width="8" height="8"/>
-<rect x="13" y="13" width="8" height="8"/>
-</svg>
-
-<h3>Simplicity</h3>
-
-<p>
-At most four variables per panel,<br>
-then use <code>facet_wrap()</code>
-</p>
-
-</div>
-
-<div class="limit-item">
-
-<svg class="line-icon" viewBox="0 0 24 24">
-<ellipse cx="12" cy="5" rx="8" ry="3"/>
-<path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
-<path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
-</svg>
-
-<h3>Data</h3>
-
-<p>
-Small sample, two model years.<br>
-Patterns are not proof of causes
-</p>
-
-</div>
-
-</div>
-
-<div style="margin-top:55px; border-top:1px solid #DCE5E7; padding-top:30px; text-align:center;">
-
-<div class="eyebrow">Key Takeaway</div>
-
-<div style="font-size:1.5em; font-weight:650; color:#285D6B;">
-More Variables. Still One Clear Message.
-</div>
-
-</div>
-
-::: {.micro}
-[@Wickham2016] · Handout §4–5.
+::: {.small-note}
+ggplot2 builds charts using data, aesthetic mappings and layers [@wickham2016ggplot2].
 :::
 
 
-## Class Assignment: Build Your Own Multivariate Plot
+## Beauty Retail: Our Dataset
+
+**12 observations · 5 variables · 4 customer segments**
+
+```{r}
+#| echo: false
+knitr::kable(head(sales_data, 4), col.names = c("Product", "Segment", "Sales (EUR)", "Profit (EUR)", "Customers"), format.args = list(big.mark = ","))
+```
+
+Products: Skincare, Makeup, Haircare.
+
+**Business questions:**
+
+- Does higher sales revenue mean higher profit?
+- Do more customers mean higher profit?
+- Which customer segment performs best?
+
+::: {.small-note}
+Fictional business; simulated data for learning purposes.
+:::
+
+
+## Scatter Plot
+
+:::: {.columns}
+::: {.column width="40%" .chart-text}
+**What and why?** Points show relationships between numerical variables.
+
+**Example:** X = sales, Y = profit, colour = product.
+
+```{r}
+#| echo: true
+#| eval: false
+ggplot(sales_data,
+  aes(sales_eur, profit_eur,
+      colour = product)) +
+  geom_point(size = 3)
+```
+:::
+::: {.column width="60%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.3
+#| out-width: "100%"
+base_plot + geom_point(size = 4)
+```
+:::
+::::
+
+::: {.insight}
+Premium Skincare: EUR 35,000 sales and EUR 12,250 profit. Higher sales do not always mean higher profit.
+:::
+
+
+## Bubble Chart
+
+:::: {.columns}
+::: {.column width="40%" .chart-text}
+**What and why?** A scatter plot with an extra numerical variable shown by bubble area.
+
+**Example:** Add customer count through size.
+
+```{r}
+#| echo: true
+#| eval: false
+ggplot(sales_data,
+  aes(sales_eur, profit_eur,
+      colour = product,
+      size = customers)) +
+  geom_point(alpha = .75) +
+  scale_size_area(max_size = 10)
+```
+:::
+::: {.column width="60%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.3
+#| out-width: "100%"
+base_plot + geom_point(aes(size = customers), alpha = .75) +
+  scale_size_area(max_size = 10) + labs(size = "Customers") +
+  theme(legend.box = "vertical")
+```
+:::
+::::
+
+::: {.insight}
+Families Makeup: 420 customers, EUR 4,800 profit. Premium Skincare: 300 customers, EUR 12,250 profit.
+:::
+
+
+## Small Multiples
+
+:::: {.columns}
+::: {.column width="40%" .chart-text}
+**What and why?** Smaller charts with the same scales make group comparisons easier.
+
+**Example:** One panel per customer segment.
+
+```{r}
+#| echo: true
+#| eval: false
+ggplot(sales_data,
+  aes(sales_eur, profit_eur,
+      colour = product)) +
+  geom_point(size = 3) +
+  facet_wrap(~ segment, ncol = 2)
+```
+:::
+::: {.column width="60%"}
+```{r}
+#| fig-width: 7
+#| fig-height: 4.5
+#| out-width: "100%"
+base_plot + geom_point(size = 3) + facet_wrap(~ segment, ncol = 2) +
+  scale_x_continuous(labels = function(x) paste0(x/1000, "k")) +
+  scale_y_continuous(labels = function(x) paste0(x/1000, "k"))
+```
+:::
+::::
+
+::: {.insight}
+Premium has the highest profit within every product category. Skincare: EUR 12,250 vs. EUR 4,500 for Gen Z.
+:::
+
+
+## Comparison and Conclusion
+
+| Chart | Best for | Extra information |
+|:---|:---|:---|
+| Coloured scatter plot | Relationships | Product colour |
+| Bubble chart | Additional quantities | Customer area |
+| Small multiples | Group comparisons | Segment panels |
+
+**Limitations:** Simulated data; relationships do not prove causality.
+
+::: {.insight}
+Choose the chart based on the business question, not simply the number of variables.
+:::
+
+
+## Your Turn! — Class Assignment
+
+1. Run the setup and bubble chart code.
+2. Find the highest profit and the largest bubble.
+3. Compare Premium and Gen Z in the small multiples.
+4. Change one value and rerun the bubble chart.
+
+```{r}
+#| echo: true
+#| eval: false
+sales_data$profit_eur[1] <- 6500
+```
+
+What changes? What is one limitation of the dataset?
+
+::: {.small-note}
+Use the setup chunk and chart code in the accompanying handout (index.qmd).
+:::
+
+
+## References
 
 :::: {.columns}
 
-::: {.column width="40%"}
-
-1. `displ` on x, `cty` on y
-
-2. Color by `drv`, set `alpha = 0.7`
-
-3. Split by `year` with `facet_wrap(~ year)`
-
-::: {.eyebrow style="margin-top:24px;"}
-Question
-:::
-
-Which drive train is the most fuel-efficient in both 1999 and 2008?
-
-:::
-
-::: {.column width="58%"}
-
-```{r}
-#| label: exercise
-#| echo: true
-#| fig-width: 6
-#| fig-height: 3
-#| dpi: 120
-#| out-width: "100%"
-
-ggplot(mpg, aes(displ, cty, color = drv)) +
-  geom_point(alpha = 0.7) +
-  facet_wrap(~ year) +
-  labs(x = "Engine Size (L)", y = "City MPG",
-       color = "Drive") +
-  theme_minimal(base_size = 11)
-```
-
-:::
-
-::::
-
-::: {.micro}
-Built-in `mpg` data · No download required · Handout §6.
-:::
-
-
-## Thank you. {.thank-you}
-
-<div class="thank-you-content">
-<p>Questions &amp; Discussion</p>
-<p style="margin-top:35px;"><strong>Thitaree Wayuphat</strong></p>
-</div>
-
-
-## References {.smaller .scrollable}
+::: {.column width="70%"}
 
 ::: {#refs}
 :::
+
+**Presentation (PDF)**
+
+[Download Presentation](https://tny02.github.io/thitareewayuphat/presentation.pdf)
+
+**Handout (PDF)**
+
+[Download Handout](https://tny02.github.io/thitareewayuphat/index.pdf)
+
+**GitHub Repository**
+
+[View GitHub Repository](https://github.com/tny02/thitareewayuphat)
+
+:::
+
+::: {.column width="30%"}
+
+![](qr-code.png){width="85%" fig-align="center"}
+
+<center>
+Scan to access the materials
+</center>
+
+:::
+
+::::

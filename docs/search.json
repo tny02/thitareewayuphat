@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "1 What Is Multivariate Data Visualization?",
+    "title": "Visualizing Multiple Variables With R",
     "section": "",
-    "text": "title: “Visualizing Multiple Variables With R” subtitle: “Colour, Size and Small Multiples in ggplot2” shorttitle: “Visualizing Multiple Variables”\nauthor: - name: “Thitaree Wayuphat (Matr. Nr. 401490841)” corresponding: true email: “wayuphat.thitaree@stud.hs-fresenius.de” affiliations: - name: “Hochschule Fresenius – University of Applied Sciences” city: “Cologne” country: “Germany”\ncourse: “Data Analysis for Decision-Making (WS 2026)” professor: “Prof. Dr. Stephan Huber” duedate: “December 16, 2026” date: 2026-12-15 date-format: “MMMM D, YYYY”\nabstract: | This handout introduces how to visualize multiple variables simultaneously in R using the ggplot2 package. Using the built-in mpg fuel economy dataset, it demonstrates four practical techniques (colored scatter plots, faceted small multiples, grouped boxplots and correlation heatmaps) to uncover patterns across numerical and categorical variables and to support clear, data-driven decisions. The handout concludes with practical design guidelines and a short R exercise.\nkeywords: [R programming, Data visualization, Multivariate analysis, ggplot2, Decision-making]\nbibliography: literatur.bib link-citations: true\nnumber-sections: false\ntbl-cap-location: top fig-cap-location: top\nformat: apaquarto-html: theme: cosmo csl: _extensions/wjschne/apaquarto/apa.csl\napaquarto-pdf: documentmode: stu papersize: a4 toc: false keep-introduction-heading: true fig-width: 5.8 fig-height: 2.6 mainfont: “Times New Roman”\nexecute: echo: true warning: false message: false —\nData Analysis for Decision-Making (WS 2026) · Prof. Dr. Stephan Huber · Due: December 16, 2026"
+    "text": "Data Analysis for Decision-Making (WS 2026) · Prof. Dr. Stephan Huber · Examination: December 16, 2026"
   },
   {
     "objectID": "index.html#why-multivariate",
@@ -137,6 +137,349 @@
     "href": "presentation.html#references",
     "title": "Visualizing Multiple Variables With R",
     "section": "References",
-    "text": "References\n\n\nGeeksforGeeks. (2025). Multivariate data visualization with r. https://www.geeksforgeeks.org/r-language/multivariate-data-visualization-with-r/\n\n\nHealy, K. (2018). Data visualization: A practical introduction. Princeton University Press.\n\n\nHuber, S. (2025). Data analysis for decision-making. Hochschule Fresenius.\n\n\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis (2nd ed.). Springer."
+    "text": "References\n\n\n\n\nHealy, K. (2018). Data visualization: A practical introduction. Princeton University Press.\n\n\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis (2nd ed.). Springer. https://doi.org/10.1007/978-3-319-24277-4\n\n\nPresentation (PDF)\nDownload Presentation\nHandout (PDF)\nDownload Handout\nGitHub Repository\nView GitHub Repository\n\n\n\n\n\n\n\nScan to access the materials"
+  },
+  {
+    "objectID": "index.html#why-business-visualization-matters",
+    "href": "index.html#why-business-visualization-matters",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "1.1 Why Business Visualization Matters",
+    "text": "1.1 Why Business Visualization Matters\nBusinesses collect information about sales, profit, customers and products. Although tables provide exact values, identifying relationships between several variables can be difficult when examining numbers alone.\nData visualization transforms numerical and categorical information into graphical representations. It helps users identify patterns, compare groups and recognize unusual observations (Healy, 2018).\nFor example, a manager may want to know whether a product with high sales also generates high profit. A visualization can help reveal this relationship more clearly than a table of numbers.\nThis handout addresses the following question:\nHow can visualizing multiple variables in R help managers understand business performance?"
+  },
+  {
+    "objectID": "index.html#what-does-visualizing-multiple-variables-mean",
+    "href": "index.html#what-does-visualizing-multiple-variables-mean",
+    "title": "Visualizing Business Performance With R",
+    "section": "",
+    "text": "Visualizing multiple variables means displaying several pieces of information in one chart.\nA chart can use different visual features to represent different variables:\n\nPosition shows numerical values along the x- and y-axes.\nColour distinguishes categories or groups.\nSize represents a numerical variable such as customer count.\nFacets create separate panels for different groups.\n\nThese methods help communicate more information without showing every value in a separate table.\nThe challenge is to display enough information while keeping the chart easy to understand."
+  },
+  {
+    "objectID": "index.html#why-use-r-and-ggplot2",
+    "href": "index.html#why-use-r-and-ggplot2",
+    "title": "Visualizing Business Performance With R",
+    "section": "2.1 Why Use R and ggplot2?",
+    "text": "2.1 Why Use R and ggplot2?\nR is a programming language used for statistical analysis and data visualization.\nOne advantage of R is reproducibility. Analysts can save their code and run it again when the data change.\nThe ggplot2 package provides a flexible way to create charts. It builds visualizations by combining data, aesthetic mappings and graphical layers.\nFor example, a scatter plot can use sales revenue on the x-axis and profit on the y-axis. Additional variables can be added through colour, size or separate panels."
+  },
+  {
+    "objectID": "index.html#a-simple-business-dataset",
+    "href": "index.html#a-simple-business-dataset",
+    "title": "Visualizing Business Performance With R",
+    "section": "2.2 A Simple Business Dataset",
+    "text": "2.2 A Simple Business Dataset\nThis handout uses a fictional retail business selling three product categories:\n\nSkincare\nMakeup\nHaircare\n\nThe dataset includes sales revenue, profit, customer count, customer segment and region.\nThe four customer segments are Gen Z, Adults, Families and Premium customers.\nAll values are simulated for teaching purposes. They do not represent a real company or actual market data.\nThe dataset is intentionally small so that the visualization methods can be demonstrated clearly."
+  },
+  {
+    "objectID": "index.html#mapping-variables-to-a-chart",
+    "href": "index.html#mapping-variables-to-a-chart",
+    "title": "Visualizing Business Performance With R",
+    "section": "2.3 Mapping Variables to a Chart",
+    "text": "2.3 Mapping Variables to a Chart\nThe examples use the following visual mappings:\n\n\n\nVisual feature\nBusiness variable\nPurpose\n\n\n\n\nX-axis\nSales revenue\nCompare revenue\n\n\nY-axis\nProfit\nCompare profitability\n\n\nColour\nProduct category\nDistinguish products\n\n\nBubble size\nNumber of customers\nShow customer volume\n\n\nFacets\nCustomer segment\nCompare groups\n\n\n\nUsing different visual features allows several variables to be displayed in one chart."
+  },
+  {
+    "objectID": "index.html#sales-and-profit-by-product",
+    "href": "index.html#sales-and-profit-by-product",
+    "title": "Visualizing Business Performance With R",
+    "section": "3.1 Sales and Profit by Product",
+    "text": "3.1 Sales and Profit by Product\nA scatter plot is a useful starting point for comparing two numerical variables.\nIn this example, sales revenue is displayed on the x-axis and profit on the y-axis. Colour identifies the product category.\nEach point represents one combination of region and customer segment.\n\nggplot(\n  sales_data,\n  aes(\n    x = sales_eur,\n    y = profit_eur,\n    colour = product\n  )\n) +\n\n  geom_point(\n    size = 3.5,\n    alpha = 0.85\n  ) +\n\n  labs(\n    title = \"Sales and Profit\",\n    subtitle = \"Comparison of three product categories\",\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\"\n  ) +\n\n  theme_minimal(base_size = 12)\n\n\n\n\n\n\n\nFigure 1: Sales Revenue and Profit by Product Category\n\n\n\n\n\nHow to read the chart\nPoints further to the right represent higher sales revenue.\nPoints higher up represent higher profit.\nDifferent colours help distinguish Skincare, Makeup and Haircare.\nThe chart allows managers to compare sales and profit together instead of looking at two separate tables.\nA product with high sales does not always have the highest profit."
+  },
+  {
+    "objectID": "index.html#adding-customer-count-with-bubble-size",
+    "href": "index.html#adding-customer-count-with-bubble-size",
+    "title": "Visualizing Business Performance With R",
+    "section": "3.2 Adding Customer Count With Bubble Size",
+    "text": "3.2 Adding Customer Count With Bubble Size\nThe previous chart displays two numerical variables and one categorical variable.\nA bubble chart adds another numerical variable: customer count.\nThe size of each bubble represents the number of customers.\n\np_bubble &lt;- ggplot(\n  sales_data,\n  aes(\n    x = sales_eur,\n    y = profit_eur,\n    colour = product,\n    size = customers\n  )\n) +\n\n  geom_point(\n    alpha = 0.75\n  ) +\n\n  scale_size(\n    range = c(3, 10),\n    name = \"Customers\"\n  ) +\n\n  labs(\n    title = \"Business Performance and Customer Volume\",\n    subtitle = \"Bubble size represents customer count\",\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\"\n  ) +\n\n  theme_minimal(base_size = 12)\n\np_bubble\n\n\n\n\n\n\n\nFigure 2: Sales, Profit and Customer Count\n\n\n\n\n\nHow to read the chart\nThe x-axis shows sales revenue.\nThe y-axis shows profit.\nColour identifies the product category.\nBubble size represents the number of customers.\nThis chart shows how multiple variables can be combined in one visualization.\nHowever, if too many points or categories are displayed, the chart may become difficult to read."
+  },
+  {
+    "objectID": "index.html#comparing-customer-segments-with-small-multiples",
+    "href": "index.html#comparing-customer-segments-with-small-multiples",
+    "title": "Visualizing Business Performance With R",
+    "section": "3.3 Comparing Customer Segments With Small Multiples",
+    "text": "3.3 Comparing Customer Segments With Small Multiples\nFacets, also called small multiples, divide a chart into separate panels.\nEach panel represents a different customer segment.\nThe chart uses the same visual design in every panel, making it easier to compare groups.\n\nggplot(\n  sales_data,\n  aes(\n    x = sales_eur,\n    y = profit_eur,\n    colour = product\n  )\n) +\n\n  geom_point(\n    size = 3,\n    alpha = 0.85\n  ) +\n\n  facet_wrap(\n    ~ segment\n  ) +\n\n  labs(\n    title = \"Performance by Customer Segment\",\n    subtitle = \"Each panel represents one customer group\",\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\"\n  ) +\n\n  theme_minimal(base_size = 11)\n\n\n\n\n\n\n\nFigure 3: Sales and Profit Across Customer Segments\n\n\n\n\n\nHow to read the chart\nEach panel represents one customer segment:\n\nGen Z\nAdults\nFamilies\nPremium\n\nThe same axes are used in each panel.\nThis allows managers to compare sales and profit patterns across different groups.\nFor example, the Premium segment can be compared with Gen Z to examine whether the sales and profit levels differ.\nFacets reduce visual clutter by separating categories while keeping the chart design consistent."
+  },
+  {
+    "objectID": "index.html#practical-business-interpretation",
+    "href": "index.html#practical-business-interpretation",
+    "title": "Visualizing Business Performance With R",
+    "section": "3.4 Practical Business Interpretation",
+    "text": "3.4 Practical Business Interpretation\nThe visualizations help managers explore several business questions:\n\nWhich product categories generate higher sales revenue?\nWhich products generate higher profit?\nDo groups with more customers also generate higher profit?\nDoes business performance differ between customer segments?\nWhich products or groups deserve further investigation?\n\nThe charts can help identify patterns and support preliminary business analysis.\nHowever, visualization alone cannot explain why a product performs well or poorly.\nManagers should also consider pricing, operating costs, marketing expenses, competition and other business factors before making decisions."
+  },
+  {
+    "objectID": "index.html#visualizing-multiple-variables",
+    "href": "index.html#visualizing-multiple-variables",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "1.2 Visualizing Multiple Variables",
+    "text": "1.2 Visualizing Multiple Variables\nMultivariate visualization means displaying more than two variables in a chart.\nAdditional information can be represented through colour, size and separate panels. The objective is to communicate several variables without making the chart unnecessarily complicated."
+  },
+  {
+    "objectID": "index.html#why-r-and-ggplot2",
+    "href": "index.html#why-r-and-ggplot2",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "2.1 Why R and ggplot2?",
+    "text": "2.1 Why R and ggplot2?\nR is a programming language used for statistical analysis and data visualization. It allows users to create reproducible analyses, meaning that the same code can be executed again when the data change.\nThe ggplot2 package constructs visualizations by combining data, aesthetic mappings and graphical layers (Wickham, 2016).\nThe following example illustrates the basic structure of a scatter plot.\n\nggplot(sales_data,\n       aes(x = sales_eur,\n           y = profit_eur)) +\n  geom_point()\n\nThe dataset provides the information, the aesthetic mapping determines how variables are displayed, and the graphical layer determines the type of visual representation."
+  },
+  {
+    "objectID": "index.html#business-scenario-and-dataset",
+    "href": "index.html#business-scenario-and-dataset",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "2.3 Business Scenario and Dataset",
+    "text": "2.3 Business Scenario and Dataset\nImagine a beauty retailer selling three product categories: Skincare, Makeup and Haircare.\nThe company wants to understand which products generate higher sales and profit, whether customer volume is associated with profitability and how performance differs between customer segments.\nThe dataset contains three product categories and four customer segments: Gen Z, Adults, Families and Premium. This results in 12 observations.\nEach observation represents one combination of product category and customer segment.\nAll figures are fictional and are used exclusively for educational purposes."
+  },
+  {
+    "objectID": "index.html#visual-mapping",
+    "href": "index.html#visual-mapping",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "2.4 Visual Mapping",
+    "text": "2.4 Visual Mapping\nVisual mapping means assigning data variables to graphical features.\nFor example, numerical values can determine the position or size of a point, while categorical values can determine its colour.\n\nMapping business variables to visual features\n\n\nVisual feature\nBusiness variable\n\n\n\n\nX-axis\nSales revenue\n\n\nY-axis\nProfit\n\n\nColour\nProduct category\n\n\nSize\nCustomer count\n\n\nFacets\nCustomer segment\n\n\n\nThe following examples demonstrate how these visual features can be used to answer different business questions."
+  },
+  {
+    "objectID": "index.html#scatter-plot-sales-and-profit",
+    "href": "index.html#scatter-plot-sales-and-profit",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "3.1 Scatter Plot: Sales and Profit",
+    "text": "3.1 Scatter Plot: Sales and Profit\nDefinition and purpose. A scatter plot is a chart that uses individual points to represent the relationship between two numerical variables. It helps users identify relationships, patterns and unusual observations.\nAn upward pattern suggests that higher values of one variable tend to occur with higher values of another variable. A downward pattern suggests a negative relationship. However, these patterns do not establish causality.\nHow to read the chart. The horizontal axis represents the first numerical variable, while the vertical axis represents the second. Each point represents one observation. Colour can be added to distinguish categories.\nBusiness example. The beauty retailer wants to understand whether products with higher sales also generate higher profit. Sales revenue is displayed on the X-axis, profit on the Y-axis and product category through colour.\n\nggplot(sales_data,\n       aes(x = sales_eur,\n           y = profit_eur,\n           colour = product)) +\n  geom_point(size = 3) +\n  scale_colour_manual(\n    values = product_colours\n  ) +\n  labs(\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\"\n  )\n\n\n\n\nFigure 1: Sales and Profit by Product Category\n\n\n\n\n\n\n\n\nCode explanation. The aes() function maps sales, profit and product category to position and colour. The geom_point() function displays the observations as points of equal size.\nInterpretation. Points further to the right indicate higher sales, while points higher up indicate higher profit.\nPremium Skincare reaches the highest sales revenue of EUR 35,000 and the highest profit of EUR 12,250.\nHowever, Premium Haircare generates EUR 7,500 in profit from EUR 25,000 in sales, while Premium Makeup generates only EUR 5,600 in profit despite having higher sales of EUR 28,000.\nThis demonstrates that higher sales do not necessarily mean higher profit."
+  },
+  {
+    "objectID": "index.html#bubble-chart-adding-customer-count",
+    "href": "index.html#bubble-chart-adding-customer-count",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "3.2 Bubble Chart: Adding Customer Count",
+    "text": "3.2 Bubble Chart: Adding Customer Count\nDefinition and purpose. A bubble chart extends a scatter plot by representing an additional numerical variable through the area of each bubble.\nIt allows users to compare several variables simultaneously. This is useful when the magnitude of another variable, such as customer count, is important for understanding business performance.\nHow to read the chart. The X-axis and Y-axis represent two numerical variables. Larger bubbles represent higher values of the variable mapped to size. Colour can distinguish different categories.\nBusiness example. The beauty retailer wants to examine whether products with more customers also generate higher profit. Customer count is therefore added to the previous scatter plot through bubble area.\n\nggplot(sales_data,\n       aes(x = sales_eur,\n           y = profit_eur,\n           colour = product,\n           size = customers)) +\n  geom_point(alpha = 0.75) +\n  scale_colour_manual(\n    values = product_colours\n  ) +\n  scale_size_area(max_size = 10) +\n  labs(\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\",\n    size = \"Customers\"\n  )\n\n\n\n\nFigure 2: Sales, Profit and Customer Count\n\n\n\n\n\n\n\n\nCode explanation. The mapping size = customers adds customer count to the visualization. The scale_size_area() function ensures that bubble area represents customer count proportionally. Transparency reduces the visual impact of overlapping bubbles.\nInterpretation. The largest bubble represents Makeup for Families, with 420 customers and EUR 4,800 in profit.\nIn comparison, Premium Skincare has only 300 customers but generates EUR 12,250 in profit.\nThe comparison demonstrates that a larger customer base does not necessarily generate higher profit. Managers should therefore evaluate customer volume and profitability together."
+  },
+  {
+    "objectID": "index.html#small-multiples-customer-segments",
+    "href": "index.html#small-multiples-customer-segments",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "3.3 Small Multiples: Customer Segments",
+    "text": "3.3 Small Multiples: Customer Segments\nDefinition and purpose. Small multiples are a series of smaller charts that display different subsets of the same dataset using a consistent visual structure. In ggplot2, this technique is called faceting.\nSmall multiples help users compare groups and reduce visual clutter. They are particularly useful when displaying several categories in a single chart would make interpretation difficult.\nHow to read the chart. Each panel represents a different group. The same chart type, axis scales and colours are maintained across panels to support consistent comparisons.\nBusiness example. The beauty retailer wants to understand how sales and profit differ between Gen Z, Adults, Families and Premium customers.\nInstead of displaying all customer segments in one chart, the visualization is divided into four separate panels.\n\nggplot(sales_data,\n       aes(x = sales_eur,\n           y = profit_eur,\n           colour = product)) +\n  geom_point(size = 3) +\n  facet_wrap(~ segment, ncol = 2) +\n  scale_colour_manual(\n    values = product_colours\n  ) +\n  scale_x_continuous(\n    labels = function(x) paste0(x / 1000, \"k\")\n  ) +\n  labs(\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\"\n  )\n\n\n\n\nFigure 3: Sales and Profit Across Customer Segments\n\n\n\n\n\n\n\n\nCode explanation. The function facet_wrap(~ segment) creates a separate panel for each customer segment. The argument ncol = 2 arranges the panels into two columns. The axis scales remain consistent by default.\nInterpretation. Premium customers generate the highest profit within each product category in the simulated dataset.\nFor example, Skincare generates EUR 4,500 in profit among Gen Z customers, compared with EUR 12,250 among Premium customers.\nSmall multiples make this difference easier to identify because each customer segment can be examined separately using the same axis scales."
+  },
+  {
+    "objectID": "index.html#managerial-implications",
+    "href": "index.html#managerial-implications",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "3.5 Managerial Implications",
+    "text": "3.5 Managerial Implications\nThe visualizations suggest that Premium Skincare may be an interesting area for further business investigation because it achieves the highest observed sales and profit.\nThe bubble chart also demonstrates why customer volume alone is insufficient for evaluating business performance.\nSmall multiples reveal differences between customer segments and can help managers identify groups that deserve further analysis.\nHowever, additional information about costs, pricing, customer behaviour and competition is necessary before making actual business decisions."
+  },
+  {
+    "objectID": "presentation.html#why-business-visualization-matters",
+    "href": "presentation.html#why-business-visualization-matters",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Why Business Visualization Matters",
+    "text": "Why Business Visualization Matters\nManagers often need to compare several variables at the same time.\n\nUnderstand business performance\nIdentify patterns and differences\nSupport managerial decision-making\n\n\nResearch question\nHow can visualizing multiple variables in R help managers understand business performance?\n\n\nSource: Healy (2018)"
+  },
+  {
+    "objectID": "presentation.html#what-is-multivariate-visualization",
+    "href": "presentation.html#what-is-multivariate-visualization",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "What Is Multivariate Visualization?",
+    "text": "What Is Multivariate Visualization?\nDisplaying more than two variables in one chart.\n\n\nColour\nDistinguishes product categories.\n\nSize\nRepresents customer count.\n\nFacets\nSeparate customer segments.\n\n\nThe objective is to communicate more information without making the chart unnecessarily complicated."
+  },
+  {
+    "objectID": "presentation.html#why-r-and-ggplot2",
+    "href": "presentation.html#why-r-and-ggplot2",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Why R and ggplot2?",
+    "text": "Why R and ggplot2?\n\nReproducible data analysis\nFlexible visualizations\nEasy to update when data change\n\nBasic structure\n\nggplot(data, aes(x, y)) +\n  geom_point()\n\n\nSource: Wickham (2016)"
+  },
+  {
+    "objectID": "presentation.html#business-scenario-beauty-retail",
+    "href": "presentation.html#business-scenario-beauty-retail",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Business Scenario: Beauty Retail",
+    "text": "Business Scenario: Beauty Retail\nA fictional beauty retailer wants to understand its sales and profitability.\n\n\n\n3\n\nProduct categories\n\nSkincare\nMakeup\nHaircare\n\n\n\n4\n\nCustomer segments\n\nGen Z\nAdults\nFamilies\nPremium\n\n\n\n12\n\nObservations\nOne observation for each product and customer segment combination.\n\n\nAll data are simulated for educational purposes."
+  },
+  {
+    "objectID": "presentation.html#understanding-the-dataset",
+    "href": "presentation.html#understanding-the-dataset",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Understanding the Dataset",
+    "text": "Understanding the Dataset\n\n\n\nVariable\nMeaning\n\n\n\n\nProduct\nProduct category\n\n\nSegment\nCustomer group\n\n\nSales\nRevenue in EUR\n\n\nProfit\nProfit in EUR\n\n\nCustomers\nCustomer count\n\n\n\n\nWhich products and customer groups generate the strongest business performance?"
+  },
+  {
+    "objectID": "presentation.html#visual-mapping",
+    "href": "presentation.html#visual-mapping",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Visual Mapping",
+    "text": "Visual Mapping\n\n\n\nVisual feature\nBusiness variable\n\n\n\n\nX-axis\nSales revenue\n\n\nY-axis\nProfit\n\n\nColour\nProduct category\n\n\nSize\nCustomer count\n\n\nFacets\nCustomer segment"
+  },
+  {
+    "objectID": "presentation.html#scatter-plot-sales-and-profit",
+    "href": "presentation.html#scatter-plot-sales-and-profit",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Scatter Plot: Sales and Profit",
+    "text": "Scatter Plot: Sales and Profit\n\n\n\n\n\n\n\n\n\n\n\n\nKey findings\n\nSkincare reaches the highest sales and profit.\nHaircare can generate more profit than products with higher sales.\n\n\nHigh sales do not necessarily mean high profit."
+  },
+  {
+    "objectID": "presentation.html#bubble-chart-adding-customer-count",
+    "href": "presentation.html#bubble-chart-adding-customer-count",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Bubble Chart: Adding Customer Count",
+    "text": "Bubble Chart: Adding Customer Count\n\n\n\n\n\n\n\n\n\n\n\n\nKey findings\n\n420\n\nCustomers in the Makeup–Families group.\nThis is the largest customer count, but not the highest profit.\n\nMore customers do not always mean more profit."
+  },
+  {
+    "objectID": "presentation.html#small-multiples-customer-segments",
+    "href": "presentation.html#small-multiples-customer-segments",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Small Multiples: Customer Segments",
+    "text": "Small Multiples: Customer Segments\n\n\n\n\n\n\n\n\n\n\n\n\nKey findings\n\nFour customer segments\nConsistent colours and axes\nPremium customers generate the highest profit within each product category."
+  },
+  {
+    "objectID": "presentation.html#managerial-implications",
+    "href": "presentation.html#managerial-implications",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Managerial Implications",
+    "text": "Managerial Implications\n\n\nScatter Plot\nWhich products generate higher sales and profit?\n\nBubble Chart\nDo more customers correspond to higher profit?\n\nSmall Multiples\nHow does performance differ between customer segments?\n\n\nPotential business opportunity\nInvestigate Premium Skincare further.\nHighest observed profit: €12,250.\n\nAdditional information about costs, pricing and competition is needed before making decisions."
+  },
+  {
+    "objectID": "presentation.html#limitations-and-conclusion",
+    "href": "presentation.html#limitations-and-conclusion",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Limitations and Conclusion",
+    "text": "Limitations and Conclusion\n\n\nLimitations\n\nSmall and simulated dataset\nVisualization does not establish causality\nOverlapping points can reduce readability\n\n\nConclusion\n\nColour adds product information.\nSize adds customer volume.\nFacets reveal segment differences.\n\n\n\nR and ggplot2 help managers communicate multiple business variables and support preliminary decision-making."
+  },
+  {
+    "objectID": "presentation.html#class-assignment",
+    "href": "presentation.html#class-assignment",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Class Assignment",
+    "text": "Class Assignment\nEstimated time: 5–6 minutes\n\nRun the bubble chart code from the handout.\nIdentify the product and segment with the highest profit.\nIdentify the largest bubble.\nCompare the Premium and Gen Z panels.\nChange one profit value and rerun the chart.\n\n\nsales_data$profit_eur[1] &lt;- 6500\n\nHow does the visualization change?\nWhat is one limitation of using simulated data?"
+  },
+  {
+    "objectID": "index.html#what-is-a-variable",
+    "href": "index.html#what-is-a-variable",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "1.2 What Is a Variable?",
+    "text": "1.2 What Is a Variable?\nA variable is a characteristic that can have different values across observations. In business, variables describe measurable quantities or characteristics, such as sales revenue, profit, customer count and product category.\nAn observation is an individual unit of data. In a dataset, columns usually represent variables, while rows represent observations.\nConsider the following example from a fictional beauty retailer.\n\nExample observations for the Gen Z customer segment\n\n\nProduct\nSales (EUR)\nProfit (EUR)\nCustomers\n\n\n\n\nSkincare\n18,000\n4,500\n240\n\n\nMakeup\n14,000\n2,800\n280\n\n\nHaircare\n11,000\n3,300\n180\n\n\n\nThe table contains four variables and three observations. Each row describes the performance of one product category within the Gen Z customer segment.\nFor example, Skincare generates EUR 18,000 in sales, EUR 4,500 in profit and serves 240 customers."
+  },
+  {
+    "objectID": "index.html#types-of-variables",
+    "href": "index.html#types-of-variables",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "1.3 Types of Variables",
+    "text": "1.3 Types of Variables\nUnderstanding variable types is important because different types of information require different visualization methods.\nNumerical variables represent measurable or countable quantities. Examples include sales revenue, profit and customer count. These variables can be compared mathematically.\nCategorical variables represent groups or classifications. Examples include product categories and customer segments.\n\nTypes of variables in the business dataset\n\n\nVariable\nType\nExample\n\n\n\n\nSales revenue\nNumerical\nEUR 18,000\n\n\nProfit\nNumerical\nEUR 4,500\n\n\nCustomer count\nNumerical\n240\n\n\nProduct category\nCategorical\nSkincare\n\n\nCustomer segment\nCategorical\nGen Z\n\n\n\nNumerical variables can be represented through position or size, while categorical variables can be distinguished through colour or separate panels."
+  },
+  {
+    "objectID": "index.html#what-is-multivariate-visualization",
+    "href": "index.html#what-is-multivariate-visualization",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "1.4 What Is Multivariate Visualization?",
+    "text": "1.4 What Is Multivariate Visualization?\nMultivariate visualization refers to the graphical representation of more than two variables within a visualization.\nA basic scatter plot displays two numerical variables using the horizontal and vertical axes. Additional variables can be represented through colour, size or separate panels.\nFor example, a business visualization can display sales on the X-axis, profit on the Y-axis, product category through colour and customer count through bubble size.\nThe purpose is to communicate several dimensions of business performance without requiring a separate chart for every variable."
+  },
+  {
+    "objectID": "index.html#understanding-ggplot2-functions",
+    "href": "index.html#understanding-ggplot2-functions",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "2.2 Understanding ggplot2 Functions",
+    "text": "2.2 Understanding ggplot2 Functions\n\nBasic functions and visual mappings in ggplot2\n\n\nR function\nPurpose\n\n\n\n\nggplot()\nInitializes a visualization.\n\n\naes()\nMaps variables to visual features.\n\n\ngeom_point()\nDisplays observations as points.\n\n\ncolour\nDistinguishes categories using colour.\n\n\nsize\nRepresents numerical values through size.\n\n\nfacet_wrap()\nDivides data into separate panels.\n\n\nlabs()\nAdds axis and legend labels.\n\n\n\nFor example, aes(x = sales_eur) assigns sales revenue to the horizontal axis, while aes(y = profit_eur) assigns profit to the vertical axis.\nThe command geom_point() then displays each observation as a point."
+  },
+  {
+    "objectID": "index.html#comparison-of-visualization-techniques",
+    "href": "index.html#comparison-of-visualization-techniques",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "3.4 Comparison of Visualization Techniques",
+    "text": "3.4 Comparison of Visualization Techniques\nEach visualization technique serves a different analytical purpose.\n\nComparison of visualization techniques\n\n\nTechnique\nMain purpose\nAdditional mapping\n\n\n\n\nColoured scatter plot\nExamine relationships\nProduct category\n\n\nBubble chart\nCompare additional quantities\nCustomer count\n\n\nSmall multiples\nCompare groups\nCustomer segment\n\n\n\nThe coloured scatter plot displays three variables: sales, profit and product category.\nThe bubble chart adds customer count, resulting in four displayed variables.\nThe small multiples example displays sales, profit, product category and customer segment. Customer count is not represented in this example because the point size is fixed.\nThe choice of visualization depends on the business question rather than the number of variables alone."
+  },
+  {
+    "objectID": "index.html#scatter-plot",
+    "href": "index.html#scatter-plot",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "5.1 Scatter Plot",
+    "text": "5.1 Scatter Plot\nA scatter plot uses points to show relationships between two numerical variables and identify patterns or unusual observations.\nBusiness example. The X-axis shows sales, the Y-axis shows profit, and colour distinguishes product categories. Each point represents one observation.\n\nggplot(sales_data,\n       aes(x = sales_eur, y = profit_eur,\n           colour = product)) +\n  geom_point(size = 3) +\n  scale_colour_manual(values = product_colours) +\n  labs(\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\"\n  )\n\n\n\n\nFigure 1: Sales and Profit by Product Category\n\n\n\n\n\n\n\n\nInterpretation. Points further right indicate higher sales, and higher points indicate higher profit. Premium Skincare has the highest sales (EUR 35,000) and profit (EUR 12,250). Premium Haircare earns more profit than Premium Makeup despite lower sales."
+  },
+  {
+    "objectID": "index.html#bubble-chart",
+    "href": "index.html#bubble-chart",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "5.2 Bubble Chart",
+    "text": "5.2 Bubble Chart\nA bubble chart extends a scatter plot by using bubble area to represent an additional numerical variable. It helps compare quantities alongside relationships.\nBusiness example. size = customers adds customer count. Larger bubbles represent more customers.\n\nggplot(sales_data,\n       aes(x = sales_eur, y = profit_eur,\n           colour = product, size = customers)) +\n  geom_point(alpha = 0.75) +\n  scale_colour_manual(values = product_colours) +\n  scale_size_area(max_size = 10) +\n  labs(\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\",\n    size = \"Customers\"\n  )\n\n\n\n\nFigure 2: Sales, Profit and Customer Count\n\n\n\n\n\n\n\n\nInterpretation. Makeup for Families has the largest bubble (420 customers) but earns EUR 4,800 in profit. Premium Skincare has 300 customers and earns EUR 12,250. More customers do not necessarily mean higher profit."
+  },
+  {
+    "objectID": "index.html#small-multiples",
+    "href": "index.html#small-multiples",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "5.3 Small Multiples",
+    "text": "5.3 Small Multiples\nSmall multiples are smaller charts showing different groups of the same dataset. They simplify group comparisons and reduce visual clutter.\nBusiness example. facet_wrap(~ segment) creates four customer-segment panels with consistent axis scales and colours.\n\nggplot(sales_data,\n       aes(x = sales_eur, y = profit_eur,\n           colour = product)) +\n  geom_point(size = 3) +\n  facet_wrap(~ segment, ncol = 2) +\n  scale_colour_manual(values = product_colours) +\n  scale_x_continuous(\n    labels = function(x) paste0(x / 1000, \"k\")\n  ) +\n  labs(\n    x = \"Sales Revenue (EUR)\",\n    y = \"Profit (EUR)\",\n    colour = \"Product\"\n  ) +\n  theme(\n    legend.position = \"bottom\"\n  )\n\n\n\n\nFigure 3: Sales and Profit Across Customer Segments\n\n\n\n\n\n\n\n\nInterpretation. Premium customers generate the highest profit within each product category. Skincare earns EUR 12,250 among Premium customers compared with EUR 4,500 among Gen Z customers."
+  },
+  {
+    "objectID": "presentation.html#section",
+    "href": "presentation.html#section",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "",
+    "text": "Visualizing Multiple VariablesWith R\n\nThitaree Wayuphat (Matr. Nr. 401490841)\nwayuphat.thitaree@stud.hs-fresenius.de\nHochschule Fresenius – University of Applied Sciences\nData Analysis for Decision-Making (WS 2026)\nProf. Dr. Stephan Huber\nDecember 16, 2026"
+  },
+  {
+    "objectID": "presentation.html#why-visualize-data",
+    "href": "presentation.html#why-visualize-data",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Why Visualize Data?",
+    "text": "Why Visualize Data?\n\n\n\n\n\nSales (EUR)\nProfit (EUR)\n\n\n\n\n18,000\n4,500\n\n\n26,000\n7,800\n\n\n30,000\n9,000\n\n\n35,000\n12,250\n\n\n\n\nIdentify patterns\nUnderstand relationships\nCompare performance\n\n\n\n\n\n\n\n\n\n\n\n\n\nVisualization makes patterns easier to recognize (Healy, 2018)."
+  },
+  {
+    "objectID": "presentation.html#variables-and-their-types",
+    "href": "presentation.html#variables-and-their-types",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Variables and Their Types",
+    "text": "Variables and Their Types\nA variable is a characteristic that can have different values.\n\n\n\nProduct\nSales (EUR)\nProfit (EUR)\n\n\n\n\nSkincare\n18,000\n4,500\n\n\nMakeup\n14,000\n2,800\n\n\n\nColumns = variables · Rows = observations\n\n\nNumerical\nMeasurable quantities: sales, profit, customer count.\n\nCategorical\nGroups: product category, customer segment."
+  },
+  {
+    "objectID": "presentation.html#multivariate-visualization",
+    "href": "presentation.html#multivariate-visualization",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Multivariate Visualization",
+    "text": "Multivariate Visualization\nDisplaying more than two variables in one visualization.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPosition shows sales and profit. Colour adds product. Bubble area adds customers."
+  },
+  {
+    "objectID": "presentation.html#r-and-ggplot2",
+    "href": "presentation.html#r-and-ggplot2",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "R and ggplot2",
+    "text": "R and ggplot2\nR is a programming language for data analysis and visualization.\n\n\n\nComponent\nMeaning\n\n\n\n\nggplot(sales_data)\nWhich data?\n\n\naes()\nWhich variables go where?\n\n\ngeom_point()\nHow are observations drawn?\n\n\n\n\nggplot(sales_data, aes(x = sales_eur, y = profit_eur)) +\n  geom_point()\n\n\nggplot2 builds charts using data, aesthetic mappings and layers (Wickham, 2016)."
+  },
+  {
+    "objectID": "presentation.html#beauty-retail-our-dataset",
+    "href": "presentation.html#beauty-retail-our-dataset",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Beauty Retail: Our Dataset",
+    "text": "Beauty Retail: Our Dataset\n12 observations · 5 variables · 4 customer segments\n\n\n\n\n\nProduct\nSegment\nSales (EUR)\nProfit (EUR)\nCustomers\n\n\n\n\nSkincare\nGen Z\n18,000\n4,500\n240\n\n\nSkincare\nAdults\n26,000\n7,800\n320\n\n\nSkincare\nFamilies\n30,000\n9,000\n350\n\n\nSkincare\nPremium\n35,000\n12,250\n300\n\n\n\n\n\nProducts: Skincare, Makeup, Haircare.\nBusiness questions:\n\nDoes higher sales revenue mean higher profit?\nDo more customers mean higher profit?\nWhich customer segment performs best?\n\n\nFictional business; simulated data for learning purposes."
+  },
+  {
+    "objectID": "presentation.html#scatter-plot",
+    "href": "presentation.html#scatter-plot",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Scatter Plot",
+    "text": "Scatter Plot\n\n\nWhat and why? Points show relationships between numerical variables.\nExample: X = sales, Y = profit, colour = product.\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\nPremium Skincare: EUR 35,000 sales and EUR 12,250 profit. Higher sales do not always mean higher profit."
+  },
+  {
+    "objectID": "presentation.html#bubble-chart",
+    "href": "presentation.html#bubble-chart",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Bubble Chart",
+    "text": "Bubble Chart\n\n\nWhat and why? A scatter plot with an extra numerical variable shown by bubble area.\nExample: Add customer count through size.\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product,\n      size = customers)) +\n  geom_point(alpha = .75) +\n  scale_size_area(max_size = 10)\n\n\n\n\n\n\n\n\n\n\n\n\n\nFamilies Makeup: 420 customers, EUR 4,800 profit. Premium Skincare: 300 customers, EUR 12,250 profit."
+  },
+  {
+    "objectID": "presentation.html#small-multiples",
+    "href": "presentation.html#small-multiples",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Small Multiples",
+    "text": "Small Multiples\n\n\nWhat and why? Smaller charts with the same scales make group comparisons easier.\nExample: One panel per customer segment.\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 3) +\n  facet_wrap(~ segment, ncol = 2)\n\n\n\n\n\n\n\n\n\n\n\n\n\nPremium has the highest profit within every product category. Skincare: EUR 12,250 vs. EUR 4,500 for Gen Z."
+  },
+  {
+    "objectID": "presentation.html#comparison-and-conclusion",
+    "href": "presentation.html#comparison-and-conclusion",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Comparison and Conclusion",
+    "text": "Comparison and Conclusion\n\n\n\nChart\nBest for\nExtra information\n\n\n\n\nColoured scatter plot\nRelationships\nProduct colour\n\n\nBubble chart\nAdditional quantities\nCustomer area\n\n\nSmall multiples\nGroup comparisons\nSegment panels\n\n\n\nLimitations: Simulated data; relationships do not prove causality.\n\nChoose the chart based on the business question, not simply the number of variables."
+  },
+  {
+    "objectID": "presentation.html#your-turn-class-assignment",
+    "href": "presentation.html#your-turn-class-assignment",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Your Turn! — Class Assignment",
+    "text": "Your Turn! — Class Assignment\n\nRun the setup and bubble chart code.\nFind the highest profit and the largest bubble.\nCompare Premium and Gen Z in the small multiples.\nChange one value and rerun the bubble chart.\n\n\nsales_data$profit_eur[1] &lt;- 6500\n\nWhat changes? What is one limitation of the dataset?\n\nUse the setup chunk and chart code in the accompanying handout (index.qmd)."
+  },
+  {
+    "objectID": "presentation.html#references-thank-you",
+    "href": "presentation.html#references-thank-you",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "References & Thank You",
+    "text": "References & Thank You\n\n\nHealy, K. (2018). Data visualization: A practical introduction. Princeton University Press.\n\n\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis (2nd ed.). Springer. https://doi.org/10.1007/978-3-319-24277-4\n\n\n\nThank you for listening!\nQuestions?"
   }
 ]
