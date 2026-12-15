@@ -1,36 +1,39 @@
-This is a template. 
+# Visualizing Multiple Variables With R
 
-Please copy all files of that repository to your working directory. Here is how you can achieve that:
+**Data Analysis for Decision-Making (WS 2026)**
 
-# Download the repo
+Thitaree Wayuphat  
+Matriculation No. 401490841  
+Hochschule Fresenius – University of Applied Sciences  
+Prof. Dr. Stephan Huber  
+December 16, 2026
 
-## Method 1: Using the mouse
+---
 
-### Method 1a: Click on the green `<> Code v` button you found in this repository
+## Handout
 
-In the context menu that opens, you will find a button called `Download ZIP`. Click on it and you will have a zipped copy of the repo that you can unzip and use.
+- [Handout (PDF)](https://tny02.github.io/thitareewayuphat/index.pdf)
+- [Handout (HTML)](https://tny02.github.io/thitareewayuphat/index.html)
+- [Quarto Source](index.qmd)
 
-### Method 1b: Click on [this link](https://github.com/hubchev/temp_apa_stu/zipball/HEAD)
+## Presentation
 
-Now you can unzip it to a directory of your choice.
+- [Presentation (PDF)](https://tny02.github.io/thitareewayuphat/presentation.pdf)
+- [Presentation (HTML)](https://tny02.github.io/thitareewayuphat/presentation.html)
+- [Quarto Source](presentation.qmd)
 
-## Method 2: Using the terminal
-### Method 2a: Using Git
+---
 
-If you have Git installed on your system ([here](https://git-scm.com/downloads) you can download it if necessary), you can download this repository using the command line:
+## Overview
 
-- Open the terminal in R Studio (In RStudio, the terminal is in a tab next to the console.) or the command prompt window of your operating system.
-- Navigate to the directory where you want to download the repository using the cd command (e.g. `cd ~/Documents`).
-- Execute the following command to clone the repository:
+This project introduces multivariate visualization
+using R and ggplot2 through a fictional beauty
+retail business.
 
-```{bash}
-git clone https://github.com/hubchev/temp_apa_stu.git
-```
+Visualization techniques:
 
-### Method 2b: Using Quarto
+- Scatter Plot
+- Bubble Chart
+- Small Multiples
 
-Use the terminal (In RStudio, the terminal is located in a tab next to the console.) to navigate to the directory where you want to copy the template (e.g. cd path/to/my/folder). Make sure the directory is empty and execute this command:
-
-```{bash}
-quarto use template hubchev/temp_apa_stu
-```
+All data are simulated for educational purposes.
