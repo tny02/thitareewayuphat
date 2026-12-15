@@ -12,6 +12,9 @@ author:
         city: "Cologne"
         country: "Germany"
 
+author-note:
+  correspondence-note: "Correspondence concerning this article should be addressed to Thitaree Wayuphat (Matr. Nr. 401490841), Hochschule Fresenius – University of Applied Sciences, Cologne, Germany. Email: wayuphat.thitaree@stud.hs-fresenius.de"
+
 course: "Data Analysis for Decision-Making (WS 2026)"
 professor: "Prof. Dr. Stephan Huber"
 duedate: "December 16, 2026"
