@@ -253,3 +253,4 @@ if (requireNamespace("qrcode", quietly = TRUE)) {
 ```
 :::
 ::::
+

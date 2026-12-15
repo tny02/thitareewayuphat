@@ -1108,7 +1108,7 @@ Thitaree Wayuphat
 <h2>Example Data: mpg</h2>
 <p>Built into <code>ggplot2</code>: fuel economy of 234 car models.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href aria-label="1"></a><span class="fu">head</span>(mpg[, <span class="fu">c</span>(<span class="st">&quot;displ&quot;</span>, <span class="st">&quot;hwy&quot;</span>, <span class="st">&quot;cyl&quot;</span>, <span class="st">&quot;class&quot;</span>, <span class="st">&quot;drv&quot;</span>)], <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">head</span>(mpg[, <span class="fu">c</span>(<span class="st">&quot;displ&quot;</span>, <span class="st">&quot;hwy&quot;</span>, <span class="st">&quot;cyl&quot;</span>, <span class="st">&quot;class&quot;</span>, <span class="st">&quot;drv&quot;</span>)], <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
   displ   hwy   cyl class   drv  
@@ -1127,19 +1127,19 @@ Thitaree Wayuphat
 <div class="columns">
 <div class="column" style="width:52%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href aria-label="2"></a>  <span class="fu">geom_point</span>(</span>
-<span id="cb3-3"><a href aria-label="3"></a>    <span class="fu">aes</span>(<span class="at">color =</span> drv, <span class="at">size =</span> cyl),</span>
-<span id="cb3-4"><a href aria-label="4"></a>    <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb3-5"><a href aria-label="5"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb3-6"><a href aria-label="6"></a>    <span class="fu">aes</span>(<span class="at">color =</span> drv),</span>
-<span id="cb3-7"><a href aria-label="7"></a>    <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb3-8"><a href aria-label="8"></a>  <span class="fu">scale_size_continuous</span>(</span>
-<span id="cb3-9"><a href aria-label="9"></a>    <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">6</span>), <span class="at">breaks =</span> <span class="dv">4</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">+</span></span>
-<span id="cb3-10"><a href aria-label="10"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Engine Size (Liters)&quot;</span>,</span>
-<span id="cb3-11"><a href aria-label="11"></a>       <span class="at">y =</span> <span class="st">&quot;Highway MPG&quot;</span>,</span>
-<span id="cb3-12"><a href aria-label="12"></a>       <span class="at">color =</span> <span class="st">&quot;Drive Train&quot;</span>,</span>
-<span id="cb3-13"><a href aria-label="13"></a>       <span class="at">size =</span> <span class="st">&quot;Cylinders&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy)) <span class="sc">+</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="fu">aes</span>(<span class="at">color =</span> drv, <span class="at">size =</span> cyl),</span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="fu">aes</span>(<span class="at">color =</span> drv),</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="fu">scale_size_continuous</span>(</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">6</span>), <span class="at">breaks =</span> <span class="dv">4</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Engine Size (Liters)&quot;</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>       <span class="at">y =</span> <span class="st">&quot;Highway MPG&quot;</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>       <span class="at">color =</span> <span class="st">&quot;Drive Train&quot;</span>,</span>
+<span id="cb3-13"><a aria-label="13"></a>       <span class="at">size =</span> <span class="st">&quot;Cylinders&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:48%;">
 <div class="cell">
@@ -1159,14 +1159,14 @@ Thitaree Wayuphat
 <div class="columns">
 <div class="column" style="width:52%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> drv)) <span class="sc">+</span></span>
-<span id="cb4-2"><a href aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb4-3"><a href aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> class, <span class="at">nrow =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb4-4"><a href aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Engine Size (Liters)&quot;</span>,</span>
-<span id="cb4-5"><a href aria-label="5"></a>       <span class="at">y =</span> <span class="st">&quot;Highway MPG&quot;</span>,</span>
-<span id="cb4-6"><a href aria-label="6"></a>       <span class="at">color =</span> <span class="st">&quot;Drive&quot;</span>) <span class="sc">+</span></span>
-<span id="cb4-7"><a href aria-label="7"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
-<span id="cb4-8"><a href aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, hwy, <span class="at">color =</span> drv)) <span class="sc">+</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> class, <span class="at">nrow =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Engine Size (Liters)&quot;</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>       <span class="at">y =</span> <span class="st">&quot;Highway MPG&quot;</span>,</span>
+<span id="cb4-6"><a aria-label="6"></a>       <span class="at">color =</span> <span class="st">&quot;Drive&quot;</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:48%;">
 <div class="cell">
@@ -1186,11 +1186,11 @@ Thitaree Wayuphat
 <div class="columns">
 <div class="column" style="width:52%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(class, hwy, <span class="at">fill =</span> drv)) <span class="sc">+</span></span>
-<span id="cb5-2"><a href aria-label="2"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb5-3"><a href aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Vehicle Class&quot;</span>,</span>
-<span id="cb5-4"><a href aria-label="4"></a>       <span class="at">y =</span> <span class="st">&quot;Highway MPG&quot;</span>,</span>
-<span id="cb5-5"><a href aria-label="5"></a>       <span class="at">fill =</span> <span class="st">&quot;Drive&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(class, hwy, <span class="at">fill =</span> drv)) <span class="sc">+</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Vehicle Class&quot;</span>,</span>
+<span id="cb5-4"><a aria-label="4"></a>       <span class="at">y =</span> <span class="st">&quot;Highway MPG&quot;</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a>       <span class="at">fill =</span> <span class="st">&quot;Drive&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:48%;">
 <div class="cell">
@@ -1210,20 +1210,20 @@ Thitaree Wayuphat
 <div class="columns">
 <div class="column" style="width:52%;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href aria-label="1"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;displ&quot;</span>, <span class="st">&quot;cyl&quot;</span>, <span class="st">&quot;cty&quot;</span>, <span class="st">&quot;hwy&quot;</span>)</span>
-<span id="cb6-2"><a href aria-label="2"></a>r <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">cor</span>(mpg[, vars]), <span class="dv">2</span>)</span>
-<span id="cb6-3"><a href aria-label="3"></a>cor_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">as.table</span>(r))</span>
-<span id="cb6-4"><a href aria-label="4"></a><span class="fu">names</span>(cor_df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Var1&quot;</span>, <span class="st">&quot;Var2&quot;</span>, <span class="st">&quot;r&quot;</span>)</span>
-<span id="cb6-5"><a href aria-label="5"></a></span>
-<span id="cb6-6"><a href aria-label="6"></a><span class="fu">ggplot</span>(cor_df, <span class="fu">aes</span>(Var1, Var2, <span class="at">fill =</span> r)) <span class="sc">+</span></span>
-<span id="cb6-7"><a href aria-label="7"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
-<span id="cb6-8"><a href aria-label="8"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> r), <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
-<span id="cb6-9"><a href aria-label="9"></a>  <span class="fu">scale_fill_gradient2</span>(</span>
-<span id="cb6-10"><a href aria-label="10"></a>    <span class="at">low =</span> <span class="st">&quot;#4393C3&quot;</span>, <span class="at">mid =</span> <span class="st">&quot;white&quot;</span>,</span>
-<span id="cb6-11"><a href aria-label="11"></a>    <span class="at">high =</span> <span class="st">&quot;#D6604D&quot;</span>, <span class="at">midpoint =</span> <span class="dv">0</span>,</span>
-<span id="cb6-12"><a href aria-label="12"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>),</span>
-<span id="cb6-13"><a href aria-label="13"></a>    <span class="at">name =</span> <span class="st">&quot;Correlation&quot;</span>) <span class="sc">+</span></span>
-<span id="cb6-14"><a href aria-label="14"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;displ&quot;</span>, <span class="st">&quot;cyl&quot;</span>, <span class="st">&quot;cty&quot;</span>, <span class="st">&quot;hwy&quot;</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>r <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">cor</span>(mpg[, vars]), <span class="dv">2</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>cor_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">as.table</span>(r))</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="fu">names</span>(cor_df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Var1&quot;</span>, <span class="st">&quot;Var2&quot;</span>, <span class="st">&quot;r&quot;</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="fu">ggplot</span>(cor_df, <span class="fu">aes</span>(Var1, Var2, <span class="at">fill =</span> r)) <span class="sc">+</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb6-8"><a aria-label="8"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> r), <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  <span class="fu">scale_fill_gradient2</span>(</span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="at">low =</span> <span class="st">&quot;#4393C3&quot;</span>, <span class="at">mid =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">high =</span> <span class="st">&quot;#D6604D&quot;</span>, <span class="at">midpoint =</span> <span class="dv">0</span>,</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb6-13"><a aria-label="13"></a>    <span class="at">name =</span> <span class="st">&quot;Correlation&quot;</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:48%;">
 <div class="cell">
@@ -1256,9 +1256,9 @@ Thitaree Wayuphat
 <li>Splits the plot into panels by <code>year</code></li>
 </ol>
 <aside class="notes">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, cty, <span class="at">color =</span> drv)) <span class="sc">+</span></span>
-<span id="cb7-2"><a href aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb7-3"><a href aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">ggplot</span>(mpg, <span class="fu">aes</span>(displ, cty, <span class="at">color =</span> drv)) <span class="sc">+</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1295,6 +1295,7 @@ display:block!important;
 </div>
 </div>
 </div></div>
+
 
 </section>
     </div>

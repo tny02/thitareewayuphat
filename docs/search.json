@@ -1,5 +1,89 @@
 [
   {
+    "objectID": "presentation.html#visualizing-multiple-variables-with-r",
+    "href": "presentation.html#visualizing-multiple-variables-with-r",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Visualizing Multiple Variables With R",
+    "text": "Visualizing Multiple Variables With R\n\nColour, Size and Small Multiples in ggplot2\n\n\nThitaree Wayuphat\nMatriculation Number: 401490841\nwayuphat.thitaree@stud.hs-fresenius.de\nHochschule Fresenius – University of Applied Sciences, Cologne\nData Analysis for Decision-Making (WS 2026)\nProf. Dr. Stephan Huber\nDecember 16, 2026"
+  },
+  {
+    "objectID": "presentation.html#from-many-variables-to-one-clear-picture",
+    "href": "presentation.html#from-many-variables-to-one-clear-picture",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "From Many Variables to One Clear Picture",
+    "text": "From Many Variables to One Clear Picture\n\n\n\nThe challenge\n\n\nA page has only two axes\n\n\n↓\n\n\nReal data has many variables\n\n\n↓\n\n\nCrowded charts hide patterns\n\n\n\n\nThe visual channels\n\n\n\nPosition\n\n\nColor\n\n\nSize\n\n\nPanels\n\n\n\n\n\nHow can we show several variables in one graphic without losing clarity?\n\n\n(Healy, 2018; Huber, 2025; Wickham, 2016) · Handout §1."
+  },
+  {
+    "objectID": "presentation.html#matching-variable-types-to-visual-channels",
+    "href": "presentation.html#matching-variable-types-to-visual-channels",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Matching Variable Types to Visual Channels",
+    "text": "Matching Variable Types to Visual Channels\n\n\n\nChannel\nggplot2 argument\nBest for\nPractical limit\n\n\n\n\nPosition\nx, y\nPrimary numerical variables\nTwo per panel\n\n\nColor\ncolor, fill\nCategorical groups\n6 categories or fewer\n\n\nSize\nsize\nNumerical magnitude\nOne variable\n\n\nPanels\nfacet_wrap()\nSplitting a busy chart\nSame axis scale\n\n\n\n\nHuman eyes judge position best, so the key numbers belong on the axes.\n\n\n(Healy, 2018) · Handout §1.2."
+  },
+  {
+    "objectID": "presentation.html#example-dataset-mpg",
+    "href": "presentation.html#example-dataset-mpg",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Example Dataset: mpg",
+    "text": "Example Dataset: mpg\n\n\n234 car models, built into ggplot2\n\n\ndispl · engine size (L)\n\n\nhwy · highway miles per gallon\n\n\ncyl · number of cylinders\n\n\nclass · type of car\n\n\ndrv · drive train (f, r, 4)\n\n\n\n\nlibrary(ggplot2)\nhead(mpg[, c(\"displ\", \"hwy\", \"cyl\",\n             \"class\", \"drv\")], 4)\n\n# A tibble: 4 × 5\n  displ   hwy   cyl class   drv  \n  &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;\n1   1.8    29     4 compact f    \n2   1.8    29     4 compact f    \n3   2      31     4 compact f    \n4   2      30     4 compact f    \n\n\n\nNo download needed: fully reproducible.\n\n\n\nHandout §2."
+  },
+  {
+    "objectID": "presentation.html#plot-1-color-and-size-4-variables",
+    "href": "presentation.html#plot-1-color-and-size-4-variables",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Plot 1: Color and Size (4 Variables)",
+    "text": "Plot 1: Color and Size (4 Variables)\n\n\np &lt;- ggplot(mpg, aes(displ, hwy, color = drv)) +\n  geom_point(aes(size = cyl, text = tooltip),\n             alpha = 0.7) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Engine Size (L)\", y = \"Highway MPG\",\n       color = \"Drive\", size = \"Cylinders\") +\n  theme_minimal(base_size = 11)\n\nggplotly(p, tooltip = \"text\",\n         width = 560, height = 380)\n\n\n\n\n\n\n\nBigger engines use more fuel. Front-wheel drive is most efficient with small engines.\n\n\nHover for the car model · (GeeksforGeeks, 2025) · Handout §3.1."
+  },
+  {
+    "objectID": "presentation.html#plot-2-small-multiples-with-facet_wrap",
+    "href": "presentation.html#plot-2-small-multiples-with-facet_wrap",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Plot 2: Small Multiples with facet_wrap()",
+    "text": "Plot 2: Small Multiples with facet_wrap()\n\n\nggplot(mpg, aes(displ, hwy, color = drv)) +\n  geom_point(alpha = 0.75) +\n  facet_wrap(~ class, nrow = 2) +\n  labs(x = \"Engine Size (L)\",\n       y = \"Highway MPG\", color = \"Drive\") +\n  theme_bw(base_size = 10) +\n  theme(legend.position = \"bottom\")\n\n\n\n\n\n\n\n\n\n\nCompact cars: small engines, front-wheel drive. Pickups and SUVs: large engines, four-wheel drive.\n\n\nSame axis scale in every panel · (Healy, 2018) · Handout §3.2."
+  },
+  {
+    "objectID": "presentation.html#plot-3-grouped-boxplots",
+    "href": "presentation.html#plot-3-grouped-boxplots",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Plot 3: Grouped Boxplots",
+    "text": "Plot 3: Grouped Boxplots\n\n\nggplot(mpg, aes(class, hwy, fill = drv)) +\n  geom_boxplot(alpha = 0.85) +\n  labs(x = \"Vehicle Class\",\n       y = \"Highway MPG\", fill = \"Drive\") +\n  theme_minimal(base_size = 11)\n\n\n\n\n\n\n\n\n\n\nIn the same class, front-wheel drive has the highest median highway MPG.\n\n\nMedian, interquartile range and outliers · (Wickham, 2016) · Handout §3.3."
+  },
+  {
+    "objectID": "presentation.html#plot-4-correlation-heatmap",
+    "href": "presentation.html#plot-4-correlation-heatmap",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Plot 4: Correlation Heatmap",
+    "text": "Plot 4: Correlation Heatmap\n\n\nnums &lt;- mpg[, c(\"displ\", \"cyl\", \"cty\", \"hwy\")]\ncdf  &lt;- as.data.frame(as.table(cor(nums)))\n\nggplot(cdf, aes(Var1, Var2, fill = Freq)) +\n  geom_tile(color = \"white\") +\n  geom_text(aes(label = round(Freq, 2))) +\n  scale_fill_gradient2(low = \"#2b8cbe\",\n    mid = \"white\", high = \"#e34a33\",\n    midpoint = 0) +\n  labs(x = \"\", y = \"\", fill = \"r\") +\n  theme_minimal(base_size = 11)\n\n\n\n\n\n\n\n\n\n\nEngine size and cylinders are redundant (r = 0.93). Both lower fuel economy.\n\n\nPearson correlation, from −1 to +1 · (GeeksforGeeks, 2025) · Handout §3.4."
+  },
+  {
+    "objectID": "presentation.html#design-tips-limitations",
+    "href": "presentation.html#design-tips-limitations",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Design Tips & Limitations",
+    "text": "Design Tips & Limitations\n\n\n\n  \n\n\nOverlap\n\n\nUse alpha or geom_jitter() for crowded points\n\n\n\n\n   \n\n\nSimplicity\n\n\nAt most four variables per panel, then use facet_wrap()\n\n\n\n\n  \n\n\nData\n\n\nSmall sample, two model years. Patterns are not proof of causes\n\n\n\n\n\nKey Takeaway\n\n\nMore Variables. Still One Clear Message.\n\n\n\n(Wickham, 2016) · Handout §4–5."
+  },
+  {
+    "objectID": "presentation.html#class-assignment-build-your-own-multivariate-plot",
+    "href": "presentation.html#class-assignment-build-your-own-multivariate-plot",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Class Assignment: Build Your Own Multivariate Plot",
+    "text": "Class Assignment: Build Your Own Multivariate Plot\n\n\n\ndispl on x, cty on y\nColor by drv, set alpha = 0.7\nSplit by year with facet_wrap(~ year)\n\n\nQuestion\n\nWhich drive train is the most fuel-efficient in both 1999 and 2008?\n\n\nggplot(mpg, aes(displ, cty, color = drv)) +\n  geom_point(alpha = 0.7) +\n  facet_wrap(~ year) +\n  labs(x = \"Engine Size (L)\", y = \"City MPG\",\n       color = \"Drive\") +\n  theme_minimal(base_size = 11)\n\n\n\n\n\n\n\n\n\n\nBuilt-in mpg data · No download required · Handout §6."
+  },
+  {
+    "objectID": "presentation.html#thank-you.",
+    "href": "presentation.html#thank-you.",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Thank you.",
+    "text": "Thank you.\n\n\nQuestions & Discussion\n\n\nThitaree Wayuphat"
+  },
+  {
+    "objectID": "presentation.html#references",
+    "href": "presentation.html#references",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "References",
+    "text": "References\n\n\nGeeksforGeeks. (2025). Multivariate data visualization with r. https://www.geeksforgeeks.org/r-language/multivariate-data-visualization-with-r/\n\n\nHealy, K. (2018). Data visualization: A practical introduction. Princeton University Press.\n\n\nHuber, S. (2025). Data analysis for decision-making. Hochschule Fresenius.\n\n\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis (2nd ed.). Springer."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Visualizing Multiple Variables With R",

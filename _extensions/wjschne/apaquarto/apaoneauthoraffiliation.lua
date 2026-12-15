@@ -1,26 +1,16 @@
--- Latex needs to know if there is only one author and/or one affiliation
--- Checks to make sure all authors have an affiliation (or address)
+-- Checks that there is at least one author, that every author has an
+-- affiliation (or an address), and that one of them is the corresponding
+-- author. Stops the render with a message saying how to fix the yaml when
+-- one of them is missing (FILT-7). Every format.
+--
+-- At post-quarto. It reads by-author, which quarto builds from author and
+-- affiliations; that is there from pre-quarto on (frontmatter.lua reads it
+-- there), so this stage is not one the check depends on.
 Meta = function(meta)
-  -- Is the only one author?
-  if meta["by-author"] then
-    if #meta["by-author"] == 1 then
-      meta.oneauthor = true
-    else
-      meta.oneauthor = false
-    end
-  else
+  if not meta["by-author"] then
     -- There are no authors
     error(
     "At least one author must be specified in your yaml metadata. \nFor example, \n\nauthor:\n  - name: Fred Jones\n    affiliations: Generic University\n    email: fred.jones@generic.edu\n    corresponding: true\n")
-  end
-
-  -- Is the only one affiliation?
-  if meta["by-affiliation"] then
-    if #meta["by-affiliation"] == 1 then
-      meta.oneaffiliation = true
-    else
-      meta.oneaffiliation = false
-    end
   end
 
   local corresponsingauthor = false
@@ -38,7 +28,7 @@ Meta = function(meta)
         au ..
         "\nAll authors must have an affiliation. For example,\n\nauthor:\n  - name: " ..
         au ..
-        "\n    affiliations: Genereric University\n\nIf authors are unaffiliated, list a city, as well as a region and/or country.\nFor example, \n\nauthor:\n  - name: " ..
+        "\n    affiliations: Generic University\n\nIf authors are unaffiliated, list a city, as well as a region and/or country.\nFor example, \n\nauthor:\n  - name: " ..
         au .. "\n    affiliations:\n      city: Los Angeles\n      region: CA\n")
       end
     end
