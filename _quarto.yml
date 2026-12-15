@@ -1,0 +1,26 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - presentation.qmd
+  resources:
+    - index.pdf
+    - presentation.pdf
+
+website:
+  title: "Visualizing Multiple Variables With R"
+  navbar:
+    background: "#285D6B"
+    foreground: "#FFFFFF"
+    pinned: true
+    search: false
+    left:
+      - text: "Handout"
+        href: index.html
+      - text: "Handout PDF"
+        href: index.pdf
+      - text: "Presentation"
+        href: presentation.html
+      - text: "Presentation PDF"
+        href: presentation.pdf
