@@ -410,56 +410,56 @@
     "href": "presentation.html#why-visualize-data",
     "title": "Visualizing Multiple Variables With R",
     "section": "Why Visualize Data?",
-    "text": "Why Visualize Data?\n\n\n\n\n\nSales (EUR)\nProfit (EUR)\n\n\n\n\n18,000\n4,500\n\n\n26,000\n7,800\n\n\n30,000\n9,000\n\n\n35,000\n12,250\n\n\n\n\nIdentify patterns\nUnderstand relationships\nCompare performance\n\n\n\n\n\n\n\n\n\n\n\n\n\nVisualization makes patterns easier to recognize (Healy, 2018)."
+    "text": "Why Visualize Data?\nThe same data, two different ways to understand it.\n\n\nTable\n\n\n\nSales (EUR)\nProfit (EUR)\n\n\n\n\n18,000\n4,500\n\n\n26,000\n7,800\n\n\n30,000\n9,000\n\n\n35,000\n12,250\n\n\n\nShows exact numbers.\nHarder to recognize relationships.\n\nScatter Plot\n\n\n\n\n\n\n\n\n\nShows patterns and relationships.\nEasier to understand at a glance.\n\n\nHigher sales are associated with higher profit in this example.\n\n\nVisualization makes patterns easier to recognize (Healy, 2018)."
   },
   {
     "objectID": "presentation.html#variables-and-their-types",
     "href": "presentation.html#variables-and-their-types",
     "title": "Visualizing Multiple Variables With R",
     "section": "Variables and Their Types",
-    "text": "Variables and Their Types\nA variable is a characteristic that can have different values.\n\n\n\nProduct\nSales (EUR)\nProfit (EUR)\n\n\n\n\nSkincare\n18,000\n4,500\n\n\nMakeup\n14,000\n2,800\n\n\n\nColumns = variables · Rows = observations\n\n\nNumerical\nMeasurable quantities: sales, profit, customer count.\n\nCategorical\nGroups: product category, customer segment."
+    "text": "Variables and Their Types\nA variable is a characteristic that can have different values.\n\n\n\n\nProductSegmentSales (EUR)Profit (EUR)\nSkincareGen Z18,0004,500\nSkincareAdults26,0007,800\nSkincareFamilies30,0009,000\nColumn = Variable\n\n\nRow = Observation\n\n\n\nNumerical variables\nSales, profit, customer count.\n\nCategorical variables\nProduct category, customer segment."
   },
   {
     "objectID": "presentation.html#multivariate-visualization",
     "href": "presentation.html#multivariate-visualization",
     "title": "Visualizing Multiple Variables With R",
     "section": "Multivariate Visualization",
-    "text": "Multivariate Visualization\nDisplaying more than two variables in one visualization.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPosition shows sales and profit. Colour adds product. Bubble area adds customers."
+    "text": "Multivariate Visualization\nDisplaying more than two variables in one visualization.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2 variablesX = SalesY = Profit\n\n\n3 variablesX = Sales · Y = ProfitColour = Product\n\n\n4 variablesX = Sales · Y = ProfitColour = Product · Size = Customers\n\n\n● Skincare   ● Makeup   ● Haircare\nSmall bubble = Fewer customers · Large bubble = More customers"
   },
   {
     "objectID": "presentation.html#r-and-ggplot2",
     "href": "presentation.html#r-and-ggplot2",
     "title": "Visualizing Multiple Variables With R",
     "section": "R and ggplot2",
-    "text": "R and ggplot2\nR is a programming language for data analysis and visualization.\n\n\n\nComponent\nMeaning\n\n\n\n\nggplot(sales_data)\nWhich data?\n\n\naes()\nWhich variables go where?\n\n\ngeom_point()\nHow are observations drawn?\n\n\n\n\nggplot(sales_data, aes(x = sales_eur, y = profit_eur)) +\n  geom_point()\n\n\nggplot2 builds charts using data, aesthetic mappings and layers (Wickham, 2016)."
+    "text": "R and ggplot2\nR is a programming language for data analysis and visualization.\n\n\n\nComponent\nMeaning\n\n\n\n\nggplot(sales_data)\nWhich data?\n\n\naes()\nWhich variables go where?\n\n\ngeom_point()\nDraws each observation as a point.\n\n\n\n\nggplot(sales_data, aes(x = sales_eur, y = profit_eur)) +\n  geom_point()\n\n\nggplot2 builds charts using data, aesthetic mappings and layers (Wickham, 2016)."
   },
   {
     "objectID": "presentation.html#beauty-retail-our-dataset",
     "href": "presentation.html#beauty-retail-our-dataset",
     "title": "Visualizing Multiple Variables With R",
     "section": "Beauty Retail: Our Dataset",
-    "text": "Beauty Retail: Our Dataset\n12 observations · 5 variables · 4 customer segments\n\n\n\n\n\nProduct\nSegment\nSales (EUR)\nProfit (EUR)\nCustomers\n\n\n\n\nSkincare\nGen Z\n18,000\n4,500\n240\n\n\nSkincare\nAdults\n26,000\n7,800\n320\n\n\nSkincare\nFamilies\n30,000\n9,000\n350\n\n\nSkincare\nPremium\n35,000\n12,250\n300\n\n\n\n\n\nProducts: Skincare, Makeup, Haircare.\nBusiness questions:\n\nDoes higher sales revenue mean higher profit?\nDo more customers mean higher profit?\nWhich customer segment performs best?\n\n\nFictional business; simulated data for learning purposes."
+    "text": "Beauty Retail: Our Dataset\n12 observations · 5 variables · 4 customer segments\n\nDatasetR Code\n\n\n\n\n\nProduct\nSegment\nSales (EUR)\nProfit (EUR)\nCustomers\n\n\n\n\nSkincare\nGen Z\n18,000\n4,500\n240\n\n\nSkincare\nAdults\n26,000\n7,800\n320\n\n\nSkincare\nFamilies\n30,000\n9,000\n350\n\n\nSkincare\nPremium\n35,000\n12,250\n300\n\n\n\nProducts: Skincare, Makeup, Haircare.\nBusiness questions:\n\nDoes higher sales revenue mean higher profit?\nDo more customers mean higher profit?\nWhich customer segment performs best?\n\n\n\nCopy and run the following code in RStudio.\n\nlibrary(ggplot2)\n\nsales_data &lt;- data.frame(\n  product = rep(c(\"Skincare\", \"Makeup\", \"Haircare\"), each = 4),\n  segment = rep(c(\"Gen Z\", \"Adults\", \"Families\", \"Premium\"), times = 3),\n  sales_eur = c(\n    18000, 26000, 30000, 35000,\n    14000, 22000, 24000, 28000,\n    11000, 19000, 21000, 25000\n  ),\n  profit_eur = c(\n    4500, 7800, 9000, 12250,\n    2800, 4400, 4800, 5600,\n    3300, 5700, 6300, 7500\n  ),\n  customers = c(\n    240, 320, 350, 300,\n    280, 380, 420, 350,\n    180, 260, 310, 260\n  )\n)\n\nsales_data$segment &lt;- factor(\n  sales_data$segment,\n  levels = c(\"Gen Z\", \"Adults\", \"Families\", \"Premium\")\n)\n\nproduct_colours &lt;- c(\n  \"Skincare\" = \"#4477AA\",\n  \"Makeup\" = \"#CC6677\",\n  \"Haircare\" = \"#228833\"\n)\n\nView(sales_data)\n\n\n\n\n\nFictional business; simulated data for learning purposes."
   },
   {
     "objectID": "presentation.html#scatter-plot",
     "href": "presentation.html#scatter-plot",
     "title": "Visualizing Multiple Variables With R",
     "section": "Scatter Plot",
-    "text": "Scatter Plot\n\n\nWhat and why? Points show relationships between numerical variables.\nExample: X = sales, Y = profit, colour = product.\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\nPremium Skincare: EUR 35,000 sales and EUR 12,250 profit. Higher sales do not always mean higher profit."
+    "text": "Scatter Plot\n\n\nWhat and why? Points show relationships between numerical variables.\nExample: X = sales, Y = profit, colour = product.\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 4) +\n  scale_colour_manual(values = product_colours) +\n  labs(x = \"Sales revenue (EUR)\", y = \"Profit (EUR)\", colour = \"Product\")\n\n\n\n\n\n\n\n\n\n\n\n\n\nPremium Skincare: EUR 35,000 sales and EUR 12,250 profit. Higher sales do not always mean higher profit."
   },
   {
     "objectID": "presentation.html#bubble-chart",
     "href": "presentation.html#bubble-chart",
     "title": "Visualizing Multiple Variables With R",
     "section": "Bubble Chart",
-    "text": "Bubble Chart\n\n\nWhat and why? A scatter plot with an extra numerical variable shown by bubble area.\nExample: Add customer count through size.\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product,\n      size = customers)) +\n  geom_point(alpha = .75) +\n  scale_size_area(max_size = 10)\n\n\n\n\n\n\n\n\n\n\n\n\n\nFamilies Makeup: 420 customers, EUR 4,800 profit. Premium Skincare: 300 customers, EUR 12,250 profit."
+    "text": "Bubble Chart\n\n\n\nWhat is it? A scatter plot with bubble area showing another variable.\nWhy use it? Compare sales, profit and customer count.\nHow to read it?\nX = Sales · Y = Profit\nColour = Product · Area = Customers\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product, size = customers)) +\n  geom_point(alpha = 0.7) +\n  scale_size_area(max_size = 9,\n    breaks = c(180, 300, 420)) +\n  scale_colour_manual(values = product_colours) +\n  scale_x_continuous(breaks = c(10000, 20000, 30000),\n    expand = expansion(mult = 0.12)) +\n  scale_y_continuous(breaks = c(2500, 7500, 12500),\n    expand = expansion(mult = 0.18)) +\n  labs(x = \"Sales (EUR)\", y = \"Profit (EUR)\") +\n  labs(size = \"Customers\", colour = \"Product\")\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Makeup Families has 420 customers and €4,800 profit; Premium Skincare has 300 customers and €12,250 profit.\nTakeaway: More customers do not always mean higher profit."
   },
   {
     "objectID": "presentation.html#small-multiples",
     "href": "presentation.html#small-multiples",
     "title": "Visualizing Multiple Variables With R",
     "section": "Small Multiples",
-    "text": "Small Multiples\n\n\nWhat and why? Smaller charts with the same scales make group comparisons easier.\nExample: One panel per customer segment.\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 3) +\n  facet_wrap(~ segment, ncol = 2)\n\n\n\n\n\n\n\n\n\n\n\n\n\nPremium has the highest profit within every product category. Skincare: EUR 12,250 vs. EUR 4,500 for Gen Z."
+    "text": "Small Multiples\n\n\n\nWhat is it? Similar charts shown separately for each group.\nWhy use it? Compare customer segments using the same axes.\nHow to read it?\nX = Sales · Y = Profit\nColour = Product · Panel = Segment\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 4) +\n  facet_wrap(~segment, ncol = 2) +\n  scale_colour_manual(values = product_colours) +\n  scale_x_continuous(breaks = c(10000, 20000, 30000),\n    expand = expansion(mult = 0.12)) +\n  scale_y_continuous(breaks = c(2500, 7500, 12500),\n    expand = expansion(mult = 0.18)) +\n  labs(x = \"Sales (EUR)\", y = \"Profit (EUR)\") +\n  labs(colour = \"Product\")\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Premium Skincare earns €12,250 profit; Gen Z Skincare earns €4,500.\nTakeaway: Premium has the highest profit within each product category."
   },
   {
     "objectID": "presentation.html#comparison-and-conclusion",
@@ -473,7 +473,7 @@
     "href": "presentation.html#your-turn-class-assignment",
     "title": "Visualizing Multiple Variables With R",
     "section": "Your Turn! — Class Assignment",
-    "text": "Your Turn! — Class Assignment\n\nRun the setup and bubble chart code.\nFind the highest profit and the largest bubble.\nCompare Premium and Gen Z in the small multiples.\nChange one value and rerun the bubble chart.\n\n\nsales_data$profit_eur[1] &lt;- 6500\n\nWhat changes? What is one limitation of the dataset?\n\nUse the setup chunk and chart code in the accompanying handout (index.qmd)."
+    "text": "Your Turn! — Class Assignment\n5 minutes of practice\nExercise 1 — Read the chart\nCopy and run the dataset and bubble chart code.\nDoes the largest bubble have the highest profit?\nExercise 2 — Change the data\nChange the first profit value to EUR 6,500.\n\nsales_data$profit_eur[1] &lt;- 6500\n\nRun the bubble chart again. What changes?\n\nCopy the R code directly from the online presentation."
   },
   {
     "objectID": "presentation.html#references-thank-you",
@@ -481,5 +481,19 @@
     "title": "Visualizing Multiple Variables With R",
     "section": "References & Thank You",
     "text": "References & Thank You\n\n\nHealy, K. (2018). Data visualization: A practical introduction. Princeton University Press.\n\n\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis (2nd ed.). Springer. https://doi.org/10.1007/978-3-319-24277-4\n\n\n\nThank you for listening!\nQuestions?"
+  },
+  {
+    "objectID": "presentation.html#scatter-plot-1",
+    "href": "presentation.html#scatter-plot-1",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Scatter Plot",
+    "text": "Scatter Plot\n\n\n\nWhat is it? Points showing relationships between numerical variables.\nWhy use it? Identify patterns and relationships.\nHow to read it?\nX = Sales · Y = Profit\nColour = Product · Point = Observation\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 4) +\n  scale_colour_manual(\n    values = product_colours)\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Premium Haircare: €25,000 sales, €7,500 profit. Premium Makeup: €28,000 sales, €5,600 profit.\nKey takeaway: Higher sales do not always mean higher profit."
+  },
+  {
+    "objectID": "presentation.html#title",
+    "href": "presentation.html#title",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Title",
+    "text": "Title\n\n\nVisualizing Multiple VariablesWith R\n\nThitaree Wayuphat (Matr. Nr. 401490841)\nwayuphat.thitaree@stud.hs-fresenius.de\nHochschule Fresenius – University of Applied Sciences\nData Analysis for Decision-Making (WS 2026)\nProf. Dr. Stephan Huber\nDecember 16, 2026"
   }
 ]

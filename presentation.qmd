@@ -5,6 +5,11 @@ csl: _extensions/wjschne/apaquarto/apa.csl
 format:
   revealjs:
     theme: simple
+    controls: true
+    keyboard: true
+    code-copy: true
+    code-overflow: wrap
+    pdf-max-pages-per-slide: 1
     width: 1280
     height: 720
     margin: 0.06
@@ -12,23 +17,23 @@ format:
     transition: none
     slide-number: true
     embed-resources: true
-    code-copy: true
     highlight-style: github
     include-in-header:
       text: |
         <style>
-        :root { --r-background-color: #F8F7F4; --r-main-color: #26333B; --r-heading-color: #285D6B; --r-main-font: Arial, sans-serif; --r-heading-font: Arial, sans-serif; --r-main-font-size: 30px; }
-        .reveal { font-family: Arial, sans-serif; font-size: 30px; color: #26333B; }
+        :root { --r-background-color: #F8F7F4; --r-main-color: #26333B; --r-heading-color: #285D6B; --r-main-font: Arial, sans-serif; --r-heading-font: Arial, sans-serif; --r-main-font-size: 26px; }
+        .reveal { font-family: Arial, sans-serif; font-size: 26px; color: #26333B; }
         .reveal .slide-background { background-color: #F8F7F4; }
-        .reveal h2 { font-size: 1.65em; color: #285D6B; text-transform: none; border-bottom: 2px solid #D4E1DF; padding-bottom: .2em; margin-bottom: .45em; }
+        .reveal h2 { font-size: 1.55em; color: #285D6B; text-transform: none; border-bottom: 2px solid #D4E1DF; padding-bottom: .2em; margin-bottom: .45em; }
         .reveal h1 { color: #285D6B; text-transform: none; }
         .reveal p, .reveal li { line-height: 1.3; }
         .reveal table { font-size: .75em; }
         .reveal pre { width: 100%; font-size: .64em; box-shadow: none; }
-        .reveal pre code { background: #FFFFFF; padding: 10px; max-height: 420px; }
+        .reveal pre code { background: #FFFFFF; padding: 10px; max-height: 260px; }
         .reveal .insight { border-left: 5px solid #285D6B; padding: .3em .65em; background: #E7EFED; font-size: .83em; }
         .reveal .small-note { font-size: .68em; color: #53636B; }
-        .reveal .cover { text-align: center; padding-top: 65px; }
+        .reveal #title > h2 { display: none; }
+        .reveal .cover { text-align: center; padding-top: 35px; }
         .reveal .cover h1 { font-size: 2.05em; line-height: 1.12; margin-bottom: .7em; }
         .reveal .cover p { font-size: .85em; margin: .45em 0; }
         .reveal .chart-text { font-size: .84em; }
@@ -36,6 +41,21 @@ format:
         .reveal .chart-text pre { font-size: .72em; }
         .reveal .slide img { margin: 0; }
         .reveal #refs { font-size: .85em; }
+        .reveal .compact-chart p { margin: 5px 0; line-height: 1.15; }
+        .reveal .compact-chart pre { font-size: .56em; margin: 8px 0; }
+        .reveal .compact-chart pre code { padding: 6px; line-height: 1.15; max-height: 210px; }
+        .reveal .compact-chart .insight { margin-top: 6px; font-size: .68em; }
+        .reveal .panel-tabset pre code { max-height: 260px; overflow: auto; }
+        .reveal .compact-chart .columns { align-items: start; }
+        .reveal .slides section p { margin: 8px 0; line-height: 1.2; }
+        .reveal .slides section ul { margin-top: 4px; margin-bottom: 6px; }
+        .reveal .slides section li { margin: 2px 0; line-height: 1.2; }
+        .reveal .slides section pre { margin: 6px 0; }
+        .reveal .slides section pre code { line-height: 1.15; overflow: auto; }
+        .reveal .compact-chart pre code { max-height: 175px; }
+        .reveal .compact-chart img { max-height: 330px; object-fit: contain; }
+        .reveal .panel-tabset pre code { max-height: 260px; }
+        .reveal .slide .insight { margin-top: 6px; padding: 8px 12px; }
         </style>
 execute:
   echo: false
@@ -67,9 +87,10 @@ base_plot <- ggplot(sales_data, aes(sales_eur, profit_eur, colour = product)) +
   labs(x = "Sales revenue (EUR)", y = "Profit (EUR)", colour = "Product")
 ```
 
-## {.unnumbered}
+## Title {.unnumbered}
 
-::: {.cover}
+:::::: {.cover}
+
 <h1>Visualizing Multiple Variables<br>With R</h1>
 
 Thitaree Wayuphat (Matr. Nr. 401490841)
@@ -83,13 +104,20 @@ Data Analysis for Decision-Making (WS 2026)
 Prof. Dr. Stephan Huber
 
 December 16, 2026
-:::
+
+::::::
 
 
-## Why Visualize Data?
+## Why Visualize Data? {.smaller}
 
-:::: {.columns}
-::: {.column width="45%"}
+The same data, two different ways to understand it.
+
+:::::: {.columns}
+
+::::: {.column width="45%"}
+
+### Table
+
 | Sales (EUR) | Profit (EUR) |
 |---:|---:|
 | 18,000 | 4,500 |
@@ -97,69 +125,128 @@ December 16, 2026
 | 30,000 | 9,000 |
 | 35,000 | 12,250 |
 
-- Identify patterns
-- Understand relationships
-- Compare performance
-:::
-::: {.column width="55%"}
+**Shows exact numbers.**
+
+Harder to recognize relationships.
+
+:::::
+
+::::: {.column width="55%"}
+
+### Scatter Plot
+
 ```{r}
 #| fig-width: 6
-#| fig-height: 3.8
+#| fig-height: 2.8
 #| out-width: "100%"
-ggplot(subset(sales_data, product == "Skincare"), aes(sales_eur, profit_eur)) +
-  geom_point(size = 4, colour = "#4477AA") +
-  labs(x = "Sales (EUR)", y = "Profit (EUR)")
+
+ggplot(
+  subset(sales_data, product == "Skincare"),
+  aes(x = sales_eur, y = profit_eur)
+) +
+  geom_point(size = 5, colour = "#4477AA") +
+  labs(
+    x = "Sales (EUR)",
+    y = "Profit (EUR)"
+  ) +
+  scale_x_continuous(labels = scales::label_comma()) +
+  scale_y_continuous(labels = scales::label_comma()) +
+  theme_minimal(base_size = 16) +
+  theme(
+    panel.grid.minor = element_blank(),
+    plot.background = element_rect(
+      fill = "#F8F7F4", colour = NA
+    )
+  )
 ```
-:::
-::::
 
-::: {.small-note}
+**Shows patterns and relationships.**
+
+Easier to understand at a glance.
+
+:::::
+
+::::::
+
+:::::: {.insight}
+
+Higher sales are associated with higher profit in this example.
+
+::::::
+
+:::::: {.small-note}
+
 Visualization makes patterns easier to recognize [@Healy2018].
-:::
 
+::::::
 
 ## Variables and Their Types
 
 A variable is a characteristic that can have different values.
 
-| Product | Sales (EUR) | Profit (EUR) |
-|:---|---:|---:|
-| Skincare | 18,000 | 4,500 |
-| Makeup | 14,000 | 2,800 |
+```{=html}
+<svg viewBox="0 0 900 260" width="85%" style="display:block;margin:auto;font-family:Arial,sans-serif" role="img" aria-label="A blue column represents a variable and a green row represents an observation">
+<rect x="445" y="45" width="195" height="166" rx="8" fill="#4477AA" opacity=".15"/>
+<rect x="20" y="85" width="860" height="42" rx="8" fill="#228833" opacity=".17"/>
+<g fill="#26333B" font-size="25">
+<g font-weight="bold"><text x="40" y="73">Product</text><text x="245" y="73">Segment</text><text x="465" y="73">Sales (EUR)</text><text x="665" y="73">Profit (EUR)</text></g>
+<text x="40" y="114">Skincare</text><text x="245" y="114">Gen Z</text><text x="465" y="114">18,000</text><text x="665" y="114">4,500</text>
+<text x="40" y="156">Skincare</text><text x="245" y="156">Adults</text><text x="465" y="156">26,000</text><text x="665" y="156">7,800</text>
+<text x="40" y="198">Skincare</text><text x="245" y="198">Families</text><text x="465" y="198">30,000</text><text x="665" y="198">9,000</text></g>
+<text x="542" y="25" text-anchor="middle" fill="#4477AA" font-size="24" font-weight="bold">Column = Variable</text>
+<path d="M542 30V43 M536 37L542 43L548 37" fill="none" stroke="#4477AA" stroke-width="3"/>
+<path d="M20 106H8V239H215" fill="none" stroke="#228833" stroke-width="3"/>
+<text x="230" y="247" fill="#228833" font-size="24" font-weight="bold">Row = Observation</text>
+</svg>
+```
 
-**Columns = variables · Rows = observations**
+:::::: {.columns}
 
-:::: {.columns}
-::: {.column width="50%"}
-**Numerical**
+::::: {.column width="50%"}
 
-Measurable quantities: sales, profit, customer count.
-:::
-::: {.column width="50%"}
-**Categorical**
+**Numerical variables**
 
-Groups: product category, customer segment.
-:::
-::::
+Sales, profit, customer count.
 
+:::::
 
-## Multivariate Visualization
+::::: {.column width="50%"}
+
+**Categorical variables**
+
+Product category, customer segment.
+
+:::::
+
+::::::
+
+## Multivariate Visualization {.smaller}
 
 Displaying more than two variables in one visualization.
 
 ```{r}
 #| fig-width: 4.2
-#| fig-height: 3.7
+#| fig-height: 3.0
 #| layout-ncol: 3
 #| fig-show: hold
 base_plot + geom_point(size = 3, colour = "#64748B") + ggtitle("2 variables") + theme(legend.position = "none", plot.title = element_text(size = 17))
 base_plot + geom_point(size = 3) + ggtitle("3 variables: colour") + theme(legend.position = "none", plot.title = element_text(size = 17))
-base_plot + geom_point(aes(size = customers), alpha = .75) + scale_size_area(max_size = 8) + ggtitle("4 variables: size") + theme(legend.position = "none", plot.title = element_text(size = 17))
+base_plot + geom_point(aes(size = customers), alpha = .55) + scale_size_area(max_size = 7) + ggtitle("4 variables: size") + theme(legend.position = "none", plot.title = element_text(size = 17))
 ```
 
-::: {.insight}
-Position shows sales and profit. Colour adds product. Bubble area adds customers.
-:::
+:::::: {.insight}
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:.78em">
+<div><b>2 variables</b><br>X = Sales<br>Y = Profit</div>
+<div><b>3 variables</b><br>X = Sales · Y = Profit<br>Colour = Product</div>
+<div><b>4 variables</b><br>X = Sales · Y = Profit<br>Colour = Product · Size = Customers</div>
+</div>
+
+<span style="color:#4477AA">●</span> Skincare &nbsp; <span style="color:#CC6677">●</span> Makeup &nbsp; <span style="color:#228833">●</span> Haircare
+
+Small bubble = Fewer customers · Large bubble = More customers
+
+::::::
 
 
 ## R and ggplot2
@@ -170,7 +257,7 @@ R is a programming language for data analysis and visualization.
 |:---|:---|
 | `ggplot(sales_data)` | Which data? |
 | `aes()` | Which variables go where? |
-| `geom_point()` | How are observations drawn? |
+| `geom_point()` | Draws each observation as a point. |
 
 ```{r}
 #| echo: true
@@ -179,19 +266,27 @@ ggplot(sales_data, aes(x = sales_eur, y = profit_eur)) +
   geom_point()
 ```
 
-::: {.small-note}
+:::::: {.small-note}
+
 ggplot2 builds charts using data, aesthetic mappings and layers [@wickham2016ggplot2].
-:::
+
+::::::
 
 
-## Beauty Retail: Our Dataset
+## Beauty Retail: Our Dataset {.smaller}
 
 **12 observations · 5 variables · 4 customer segments**
 
-```{r}
-#| echo: false
-knitr::kable(head(sales_data, 4), col.names = c("Product", "Segment", "Sales (EUR)", "Profit (EUR)", "Customers"), format.args = list(big.mark = ","))
-```
+:::::: {.panel-tabset}
+
+### Dataset
+
+| Product | Segment | Sales (EUR) | Profit (EUR) | Customers |
+|---|---|---:|---:|---:|
+| Skincare | Gen Z | 18,000 | 4,500 | 240 |
+| Skincare | Adults | 26,000 | 7,800 | 320 |
+| Skincare | Families | 30,000 | 9,000 | 350 |
+| Skincare | Premium | 35,000 | 12,250 | 300 |
 
 Products: Skincare, Makeup, Haircare.
 
@@ -201,18 +296,77 @@ Products: Skincare, Makeup, Haircare.
 - Do more customers mean higher profit?
 - Which customer segment performs best?
 
-::: {.small-note}
+### R Code
+
+Copy and run the following code in RStudio.
+
+```{r}
+#| echo: true
+#| eval: false
+library(ggplot2)
+
+sales_data <- data.frame(
+  product = rep(c("Skincare", "Makeup", "Haircare"), each = 4),
+  segment = rep(c("Gen Z", "Adults", "Families", "Premium"), times = 3),
+  sales_eur = c(
+    18000, 26000, 30000, 35000,
+    14000, 22000, 24000, 28000,
+    11000, 19000, 21000, 25000
+  ),
+  profit_eur = c(
+    4500, 7800, 9000, 12250,
+    2800, 4400, 4800, 5600,
+    3300, 5700, 6300, 7500
+  ),
+  customers = c(
+    240, 320, 350, 300,
+    280, 380, 420, 350,
+    180, 260, 310, 260
+  )
+)
+
+sales_data$segment <- factor(
+  sales_data$segment,
+  levels = c("Gen Z", "Adults", "Families", "Premium")
+)
+
+product_colours <- c(
+  "Skincare" = "#4477AA",
+  "Makeup" = "#CC6677",
+  "Haircare" = "#228833"
+)
+
+View(sales_data)
+```
+
+::::::
+
+:::::: {.small-note}
+
 Fictional business; simulated data for learning purposes.
-:::
+
+::::::
 
 
-## Scatter Plot
+## Scatter Plot {.compact-chart}
 
-:::: {.columns}
-::: {.column width="40%" .chart-text}
-**What and why?** Points show relationships between numerical variables.
+:::::: {.columns}
 
-**Example:** X = sales, Y = profit, colour = product.
+::::: {.column width="43%"}
+
+:::: {style="font-size: .78em;"}
+
+**What is it?** Points showing relationships between numerical variables.
+
+**Why use it?** Identify patterns and relationships.
+
+**How to read it?**
+
+X = Sales · Y = Profit
+
+Colour = Product · Point = Observation
+
+::::
 
 ```{r}
 #| echo: true
@@ -220,67 +374,145 @@ Fictional business; simulated data for learning purposes.
 ggplot(sales_data,
   aes(sales_eur, profit_eur,
       colour = product)) +
-  geom_point(size = 3)
+  geom_point(size = 4) +
+  scale_colour_manual(
+    values = product_colours)
 ```
-:::
-::: {.column width="60%"}
+
+:::::
+
+::::: {.column width="57%"}
+
 ```{r}
+#| echo: false
 #| fig-width: 7
-#| fig-height: 4.3
+#| fig-height: 3.4
 #| out-width: "100%"
-base_plot + geom_point(size = 4)
+
+ggplot(sales_data,
+  aes(sales_eur, profit_eur,
+      colour = product)) +
+  geom_point(size = 4) +
+  scale_colour_manual(
+    values = product_colours) +
+  labs(
+    x = "Sales revenue (EUR)",
+    y = "Profit (EUR)",
+    colour = "Product") +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "bottom",
+    plot.background = element_rect(
+      fill = "#F8F7F4", colour = NA))
 ```
-:::
+
+:::::
+
+::::::
+
+:::::: {.insight style="font-size: 0.72em; line-height: 1.15;"}
+
+**Example:** Premium Haircare: €25,000 sales, €7,500 profit. Premium Makeup: €28,000 sales, €5,600 profit.
+
+**Key takeaway:** Higher sales do not always mean higher profit.
+
+::::::
+
+## Bubble Chart {.compact-chart}
+
+:::::: {.columns}
+
+::::: {.column width="44%"}
+
+:::: {style="font-size: .72em;"}
+
+**What is it?** A scatter plot with bubble area showing another variable.
+
+**Why use it?** Compare sales, profit and customer count.
+
+**How to read it?**
+
+X = Sales · Y = Profit
+
+Colour = Product · Area = Customers
+
 ::::
-
-::: {.insight}
-Premium Skincare: EUR 35,000 sales and EUR 12,250 profit. Higher sales do not always mean higher profit.
-:::
-
-
-## Bubble Chart
-
-:::: {.columns}
-::: {.column width="40%" .chart-text}
-**What and why?** A scatter plot with an extra numerical variable shown by bubble area.
-
-**Example:** Add customer count through size.
 
 ```{r}
 #| echo: true
 #| eval: false
 ggplot(sales_data,
   aes(sales_eur, profit_eur,
-      colour = product,
-      size = customers)) +
-  geom_point(alpha = .75) +
-  scale_size_area(max_size = 10)
+      colour = product, size = customers)) +
+  geom_point(alpha = 0.7) +
+  scale_size_area(max_size = 9,
+    breaks = c(180, 300, 420)) +
+  scale_colour_manual(values = product_colours) +
+  scale_x_continuous(breaks = c(10000, 20000, 30000),
+    expand = expansion(mult = 0.12)) +
+  scale_y_continuous(breaks = c(2500, 7500, 12500),
+    expand = expansion(mult = 0.18)) +
+  labs(x = "Sales (EUR)", y = "Profit (EUR)") +
+  labs(size = "Customers", colour = "Product")
 ```
-:::
-::: {.column width="60%"}
+
+:::::
+
+::::: {.column width="56%"}
+
 ```{r}
+#| echo: false
 #| fig-width: 7
-#| fig-height: 4.3
+#| fig-height: 4.1
 #| out-width: "100%"
-base_plot + geom_point(aes(size = customers), alpha = .75) +
-  scale_size_area(max_size = 10) + labs(size = "Customers") +
-  theme(legend.box = "vertical")
+ggplot(sales_data,
+  aes(sales_eur, profit_eur,
+      colour = product, size = customers)) +
+  geom_point(alpha = 0.7) +
+  scale_size_area(max_size = 9,
+    breaks = c(180, 300, 420)) +
+  scale_colour_manual(values = product_colours) +
+  scale_x_continuous(breaks = c(10000, 20000, 30000),
+    expand = expansion(mult = 0.12)) +
+  scale_y_continuous(breaks = c(2500, 7500, 12500),
+    expand = expansion(mult = 0.18)) +
+  labs(x = "Sales (EUR)", y = "Profit (EUR)") +
+  labs(size = "Customers", colour = "Product") +
+  theme(legend.position = "bottom", legend.box = "vertical")
 ```
-:::
+
+:::::
+
+::::::
+
+:::::: {.insight}
+
+**Example:** Makeup Families has 420 customers and €4,800 profit; Premium Skincare has 300 customers and €12,250 profit.
+
+**Takeaway:** More customers do not always mean higher profit.
+
+::::::
+
+
+## Small Multiples {.compact-chart}
+
+:::::: {.columns}
+
+::::: {.column width="44%"}
+
+:::: {style="font-size: .72em;"}
+
+**What is it?** Similar charts shown separately for each group.
+
+**Why use it?** Compare customer segments using the same axes.
+
+**How to read it?**
+
+X = Sales · Y = Profit
+
+Colour = Product · Panel = Segment
+
 ::::
-
-::: {.insight}
-Families Makeup: 420 customers, EUR 4,800 profit. Premium Skincare: 300 customers, EUR 12,250 profit.
-:::
-
-
-## Small Multiples
-
-:::: {.columns}
-::: {.column width="40%" .chart-text}
-**What and why?** Smaller charts with the same scales make group comparisons easier.
-
-**Example:** One panel per customer segment.
 
 ```{r}
 #| echo: true
@@ -288,25 +520,53 @@ Families Makeup: 420 customers, EUR 4,800 profit. Premium Skincare: 300 customer
 ggplot(sales_data,
   aes(sales_eur, profit_eur,
       colour = product)) +
-  geom_point(size = 3) +
-  facet_wrap(~ segment, ncol = 2)
+  geom_point(size = 4) +
+  facet_wrap(~segment, ncol = 2) +
+  scale_colour_manual(values = product_colours) +
+  scale_x_continuous(breaks = c(10000, 20000, 30000),
+    expand = expansion(mult = 0.12)) +
+  scale_y_continuous(breaks = c(2500, 7500, 12500),
+    expand = expansion(mult = 0.18)) +
+  labs(x = "Sales (EUR)", y = "Profit (EUR)") +
+  labs(colour = "Product")
 ```
-:::
-::: {.column width="60%"}
-```{r}
-#| fig-width: 7
-#| fig-height: 4.5
-#| out-width: "100%"
-base_plot + geom_point(size = 3) + facet_wrap(~ segment, ncol = 2) +
-  scale_x_continuous(labels = function(x) paste0(x/1000, "k")) +
-  scale_y_continuous(labels = function(x) paste0(x/1000, "k"))
-```
-:::
-::::
 
-::: {.insight}
-Premium has the highest profit within every product category. Skincare: EUR 12,250 vs. EUR 4,500 for Gen Z.
-:::
+:::::
+
+::::: {.column width="56%"}
+
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 4.1
+#| out-width: "100%"
+ggplot(sales_data,
+  aes(sales_eur, profit_eur,
+      colour = product)) +
+  geom_point(size = 4) +
+  facet_wrap(~segment, ncol = 2) +
+  scale_colour_manual(values = product_colours) +
+  scale_x_continuous(breaks = c(10000, 20000, 30000),
+    expand = expansion(mult = 0.12)) +
+  scale_y_continuous(breaks = c(2500, 7500, 12500),
+    expand = expansion(mult = 0.18)) +
+  labs(x = "Sales (EUR)", y = "Profit (EUR)") +
+  labs(colour = "Product") +
+  theme(legend.position = "bottom",
+    panel.spacing = grid::unit(1.2, "lines"))
+```
+
+:::::
+
+::::::
+
+:::::: {.insight}
+
+**Example:** Premium Skincare earns €12,250 profit; Gen Z Skincare earns €4,500.
+
+**Takeaway:** Premium has the highest profit within each product category.
+
+::::::
 
 
 ## Comparison and Conclusion
@@ -319,17 +579,26 @@ Premium has the highest profit within every product category. Skincare: EUR 12,2
 
 **Limitations:** Simulated data; relationships do not prove causality.
 
-::: {.insight}
+:::::: {.insight}
+
 Choose the chart based on the business question, not simply the number of variables.
-:::
+
+::::::
 
 
-## Your Turn! — Class Assignment
+## Your Turn! — Class Assignment {.smaller}
 
-1. Run the setup and bubble chart code.
-2. Find the highest profit and the largest bubble.
-3. Compare Premium and Gen Z in the small multiples.
-4. Change one value and rerun the bubble chart.
+**5 minutes of practice**
+
+**Exercise 1 — Read the chart**
+
+Copy and run the dataset and bubble chart code.
+
+Does the largest bubble have the highest profit?
+
+**Exercise 2 — Change the data**
+
+Change the first profit value to EUR 6,500.
 
 ```{r}
 #| echo: true
@@ -337,21 +606,23 @@ Choose the chart based on the business question, not simply the number of variab
 sales_data$profit_eur[1] <- 6500
 ```
 
-What changes? What is one limitation of the dataset?
+Run the bubble chart again. What changes?
 
-::: {.small-note}
-Use the setup chunk and chart code in the accompanying handout (index.qmd).
-:::
+:::::: {.small-note}
 
+Copy the R code directly from the online presentation.
 
-## References
+::::::
 
-:::: {.columns}
+## References {.smaller}
 
-::: {.column width="70%"}
+:::::: {.columns}
 
-::: {#refs}
-:::
+::::: {.column width="70%"}
+
+:::: {#refs}
+
+::::
 
 **Presentation (PDF)**
 
@@ -365,9 +636,9 @@ Use the setup chunk and chart code in the accompanying handout (index.qmd).
 
 [View GitHub Repository](https://github.com/tny02/thitareewayuphat)
 
-:::
+:::::
 
-::: {.column width="30%"}
+::::: {.column width="30%"}
 
 ![](qr-code.png){width="85%" fig-align="center"}
 
@@ -375,6 +646,6 @@ Use the setup chunk and chart code in the accompanying handout (index.qmd).
 Scan to access the materials
 </center>
 
-:::
+:::::
 
-::::
+::::::
