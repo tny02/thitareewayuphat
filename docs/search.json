@@ -452,14 +452,14 @@
     "href": "presentation.html#bubble-chart",
     "title": "Visualizing Multiple Variables With R",
     "section": "Bubble Chart",
-    "text": "Bubble Chart\n\n\n\nWhat is it? A scatter plot with bubble area showing another variable.\nWhy use it? Compare sales, profit and customer count.\nHow to read it?\nX = Sales · Y = Profit\nColour = Product · Area = Customers\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product, size = customers)) +\n  geom_point(alpha = 0.7) +\n  scale_size_area(max_size = 9,\n    breaks = c(180, 300, 420)) +\n  scale_colour_manual(values = product_colours) +\n  scale_x_continuous(breaks = c(10000, 20000, 30000),\n    expand = expansion(mult = 0.12)) +\n  scale_y_continuous(breaks = c(2500, 7500, 12500),\n    expand = expansion(mult = 0.18)) +\n  labs(x = \"Sales (EUR)\", y = \"Profit (EUR)\") +\n  labs(size = \"Customers\", colour = \"Product\")\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Makeup Families has 420 customers and €4,800 profit; Premium Skincare has 300 customers and €12,250 profit.\nTakeaway: More customers do not always mean higher profit."
+    "text": "Bubble Chart\n\n\n\nWhat is it?\nA scatter plot with bubble area showing an additional variable.\nWhy use it?\nTo compare sales, profit and customer count.\nHow to read it?\n\nX = Sales\nY = Profit\nColour = Product\nSize = Number of customers\n\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product,\n      size = customers)) +\n  geom_point(alpha = 0.7) +\n  scale_size_area(max_size = 12) +\n  scale_colour_manual(\n    values = product_colours)\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Makeup Families has 420 customers but only €4,800 profit.\nKey takeaway: More customers do not always mean higher profit."
   },
   {
     "objectID": "presentation.html#small-multiples",
     "href": "presentation.html#small-multiples",
     "title": "Visualizing Multiple Variables With R",
     "section": "Small Multiples",
-    "text": "Small Multiples\n\n\n\nWhat is it? Similar charts shown separately for each group.\nWhy use it? Compare customer segments using the same axes.\nHow to read it?\nX = Sales · Y = Profit\nColour = Product · Panel = Segment\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 4) +\n  facet_wrap(~segment, ncol = 2) +\n  scale_colour_manual(values = product_colours) +\n  scale_x_continuous(breaks = c(10000, 20000, 30000),\n    expand = expansion(mult = 0.12)) +\n  scale_y_continuous(breaks = c(2500, 7500, 12500),\n    expand = expansion(mult = 0.18)) +\n  labs(x = \"Sales (EUR)\", y = \"Profit (EUR)\") +\n  labs(colour = \"Product\")\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Premium Skincare earns €12,250 profit; Gen Z Skincare earns €4,500.\nTakeaway: Premium has the highest profit within each product category."
+    "text": "Small Multiples\n\n\n\nWhat is it?\nA set of similar charts for different groups.\nWhy use it?\nTo compare groups more easily.\nHow to read it?\n\nX = Sales\nY = Profit\nColour = Product\nEach panel = Customer segment\n\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 4) +\n  facet_wrap(~segment, ncol = 2) +\n  scale_colour_manual(\n    values = product_colours)\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Premium Skincare earns €12,250 profit, compared with €4,500 for Gen Z Skincare.\nKey takeaway: Premium customers generate the highest profit within each product category."
   },
   {
     "objectID": "presentation.html#comparison-and-conclusion",
@@ -473,7 +473,7 @@
     "href": "presentation.html#your-turn-class-assignment",
     "title": "Visualizing Multiple Variables With R",
     "section": "Your Turn! — Class Assignment",
-    "text": "Your Turn! — Class Assignment\n5 minutes of practice\nExercise 1 — Read the chart\nCopy and run the dataset and bubble chart code.\nDoes the largest bubble have the highest profit?\nExercise 2 — Change the data\nChange the first profit value to EUR 6,500.\n\nsales_data$profit_eur[1] &lt;- 6500\n\nRun the bubble chart again. What changes?\n\nCopy the R code directly from the online presentation."
+    "text": "Your Turn! — Class Assignment\nTask: Change the profit of Gen Z Skincare\n\n\n\nProduct\nSegment\nSales (EUR)\nProfit (EUR)\nCustomers\n\n\n\n\nSkincare\nGen Z\n18,000\n4,500\n240\n\n\n\nStep 1: Run the dataset and bubble chart code.\nStep 2: Change the profit from EUR 4,500 to EUR 6,500.\n\nsales_data$profit_eur[1] &lt;- 6500\n\nStep 3: Run the same bubble chart again.\n\nQuestion: What happens to the bubble? Does its size change?\n\n\nCopy the R code directly from the online presentation."
   },
   {
     "objectID": "presentation.html#references-thank-you",
@@ -487,7 +487,7 @@
     "href": "presentation.html#scatter-plot-1",
     "title": "Visualizing Multiple Variables With R",
     "section": "Scatter Plot",
-    "text": "Scatter Plot\n\n\n\nWhat is it? Points showing relationships between numerical variables.\nWhy use it? Identify patterns and relationships.\nHow to read it?\nX = Sales · Y = Profit\nColour = Product · Point = Observation\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 4) +\n  scale_colour_manual(\n    values = product_colours)\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Premium Haircare: €25,000 sales, €7,500 profit. Premium Makeup: €28,000 sales, €5,600 profit.\nKey takeaway: Higher sales do not always mean higher profit."
+    "text": "Scatter Plot\n\n\n\nWhat is it?\nA chart showing relationships between numerical variables.\nWhy use it?\nTo identify patterns and relationships.\nHow to read it?\n\nX = Sales\nY = Profit\nColour = Product\nEach point = One observation\n\n\n\nggplot(sales_data,\n  aes(sales_eur, profit_eur,\n      colour = product)) +\n  geom_point(size = 4) +\n  scale_colour_manual(\n    values = product_colours)\n\n\n\n\n\n\n\n\n\n\n\n\n\nExample: Premium Haircare earns €7,500 profit, while Premium Makeup earns €5,600 despite higher sales.\nKey takeaway: Higher sales do not always mean higher profit."
   },
   {
     "objectID": "presentation.html#title",
@@ -495,5 +495,19 @@
     "title": "Visualizing Multiple Variables With R",
     "section": "Title",
     "text": "Title\n\n\nVisualizing Multiple VariablesWith R\n\nThitaree Wayuphat (Matr. Nr. 401490841)\nwayuphat.thitaree@stud.hs-fresenius.de\nHochschule Fresenius – University of Applied Sciences\nData Analysis for Decision-Making (WS 2026)\nProf. Dr. Stephan Huber\nDecember 16, 2026"
+  },
+  {
+    "objectID": "presentation.html#class-exercise-change-the-profit",
+    "href": "presentation.html#class-exercise-change-the-profit",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "Class Exercise: Change the Profit",
+    "text": "Class Exercise: Change the Profit\nTask: Change the profit of Gen Z Skincare from €4,500 to €6,500.\nStep 1: Run the dataset code.\nStep 2: Change the profit value.\nStep 3: Run the bubble chart again.\nQuestion: What happens to the bubble?"
+  },
+  {
+    "objectID": "presentation.html#sources-and-materials",
+    "href": "presentation.html#sources-and-materials",
+    "title": "Visualizing Multiple Variables With R",
+    "section": "References",
+    "text": "References\n\n\n\n\nHealy, K. (2018). Data visualization: A practical introduction. Princeton University Press.\n\n\nWickham, H. (2016). ggplot2: Elegant graphics for data analysis (2nd ed.). Springer. https://doi.org/10.1007/978-3-319-24277-4\n\n\nPresentation (PDF)\nDownload Presentation\nHandout (PDF)\nDownload Handout\nGitHub Repository\nView GitHub Repository\n\n\n\n\n\n\n\nScan to access the materials"
   }
 ]
